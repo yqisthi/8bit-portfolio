@@ -1,40 +1,52 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from 'react';
 
-export default function useTypewriter(
-    text: string,
-    speed: number = 50
-): string {
-    const [displayText, setDisplayText] = useState("");
-    const indexRef = useRef(0);
-    const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-    const activeRef = useRef(false);
+export function useTypewriter(texts: string[], speed = 40) {
+  const [output, setOutput] = useState<string[]>(() => texts.map(() => ''));
 
-    useEffect(() => {
-        activeRef.current = true;
-        indexRef.current = 0;
-        setDisplayText("");
+  const textIndexRef = useRef(0);
+  const charIndexRef = useRef(0);
+  const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-        const typeCharacter = () => {
-            if (!activeRef.current) return;
+  useEffect(() => {
+    // reset
+    setOutput(texts.map(() => ''));
+    textIndexRef.current = 0;
+    charIndexRef.current = 0;
 
-            const char = text.charAt(indexRef.current);
-            if (!char) return;
+    const type = () => {
+      const textIndex = textIndexRef.current;
+      const charIndex = charIndexRef.current;
+      const currentText = texts[textIndex];
 
-            setDisplayText((prev) => prev + char);
-            indexRef.current++;
+      if (!currentText) return;
 
-            timeoutRef.current = setTimeout(typeCharacter, speed);
-        };
+      setOutput((prev) => {
+        const next = [...prev];
+        next[textIndex] += currentText[charIndex];
+        return next;
+      });
 
-        timeoutRef.current = setTimeout(typeCharacter, speed);
+      charIndexRef.current++;
 
-        return () => {
-            activeRef.current = false;
-            if (timeoutRef.current) {
-                clearTimeout(timeoutRef.current);
-            }
-        };
-    }, [text, speed]);
+      // move to next text
+      if (charIndexRef.current >= currentText.length) {
+        textIndexRef.current++;
+        charIndexRef.current = 0;
+      }
 
-    return displayText;
+      if (texts[textIndexRef.current]) {
+        timeoutRef.current = setTimeout(type, speed);
+      }
+    };
+
+    timeoutRef.current = setTimeout(type, speed);
+
+    return () => {
+      if (timeoutRef.current) {
+        clearTimeout(timeoutRef.current);
+      }
+    };
+  }, [texts, speed]);
+
+  return output;
 }
