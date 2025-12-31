@@ -1,29 +1,38 @@
-const speeds = ['cloud--slow', 'cloud--medium', 'cloud--fast'] as const;
+import Image from 'next/image';
+import cloudImg1 from '@/public/cloud-1.png';
+import cloudImg2 from '@/public/cloud-2.png';
 
 function rand(min: number, max: number) {
   return Math.random() * (max - min) + min;
 }
 
-function pick<T>(arr: readonly T[]) {
-  return arr[Math.floor(Math.random() * arr.length)];
-}
-
 function generateClouds(count: number) {
-  return Array.from({ length: count }, (_, i) => ({
-    id: i,
-    top: rand(5, 40), // % vertical position
-    scale: rand(0.45, 1), // size variety
-    delay: -rand(0, 120), // start anywhere in animation
-    speed: pick(speeds),
-    hideOnMobile: Math.random() > 0.6,
-  }));
-}
+  return Array.from({ length: count }, (_, i) => {
+    const depth = Math.random(); // 0 (far) → 1 (near)
 
+    return {
+      id: i,
+      depth,
+      top: 10 + depth * 35, // closer clouds are lower
+      scale: 0.4 + depth * 0.8, // far = small, near = big
+      opacity: 0.3 + depth * 0.6, // far = faint
+      speed:
+        depth < 0.33
+          ? 'cloud--slow'
+          : depth < 0.66
+          ? 'cloud--medium'
+          : 'cloud--fast',
+      delay: -rand(0, 120),
+      image: Math.random() > 0.5 ? cloudImg1 : cloudImg2,
+      hideOnMobile: depth < 0.3, // hide far clouds on mobile
+    };
+  });
+}
 export default function Clouds() {
-  const clouds = generateClouds(8);
+  const clouds = generateClouds(10);
 
   return (
-    <div className="absolute inset-0 overflow-hidden z-0">
+    <div className="absolute inset-0 overflow-hidden z-0 pointer-events-none">
       {clouds.map((cloud) => (
         <div
           key={cloud.id}
@@ -33,11 +42,11 @@ export default function Clouds() {
           style={{
             top: `${cloud.top}%`,
             animationDelay: `${cloud.delay}s`,
+            opacity: cloud.opacity,
+            transform: `scale(${cloud.scale})`,
           }}
         >
-          <div style={{ transform: `scale(${cloud.scale})` }}>
-            <div className="cloud-8bit" />
-          </div>
+          <Image src={cloud.image} alt="" draggable={false} priority={false} />
         </div>
       ))}
     </div>

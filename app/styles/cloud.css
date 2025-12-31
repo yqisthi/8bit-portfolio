@@ -1,29 +1,27 @@
 .cloud {
   position: absolute;
-  animation-name: cloud-left;
-  animation-timing-function: linear;
-  animation-iteration-count: infinite;
+  left: -200px;
   will-change: transform;
 }
 
 .cloud--slow {
-  animation-duration: 120s;
+  animation: cloud-move 120s linear infinite;
 }
 
 .cloud--medium {
-  animation-duration: 90s;
+  animation: cloud-move 80s linear infinite;
 }
 
 .cloud--fast {
-  animation-duration: 60s;
+  animation: cloud-move 45s linear infinite;
 }
 
-@keyframes cloud-left {
+@keyframes cloud-move {
   from {
-    transform: translateX(100vw);
+    transform: translateX(110vw);
   }
   to {
-    transform: translateX(-100vw);
+    transform: translateX(-300px);
   }
 }
 
