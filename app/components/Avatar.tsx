@@ -6,7 +6,7 @@ export default function Avatar() {
     <div className="flex flex-col mt-3">
       <h1 className="nes-btn mb-2! md:hidden!">Yusuf</h1>
       <a href="#" className="nes-badge w-40! h-37.75!">
-        <span className="is-dark bg-white! ">
+        <span className="is-dark bg-white!">
           <Image src={characterIcon} alt={''} />
         </span>
       </a>
