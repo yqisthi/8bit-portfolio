@@ -1,13 +1,13 @@
-'use server';
+"use server";
 
-import About from './components/About';
-import Avatar from './components/Avatar';
-import CloudsFar from './components/CloudsFar';
-import CloudsMid from './components/CloudsMid';
-import CloudsNear from './components/CloudsNear';
-import ContinueArrow from './components/ContinueArrow';
-import GreetingsBalloon from './components/GreetingsBalloon';
-import NavBar from './components/NavBar';
+import About from "./components/about/About";
+import Avatar from "./components/Avatar";
+import CloudsFar from "./components/CloudsFar";
+import CloudsMid from "./components/CloudsMid";
+import CloudsNear from "./components/CloudsNear";
+import ContinueArrow from "./components/ContinueArrow";
+import GreetingsBalloon from "./components/GreetingsBalloon";
+import NavBar from "./components/NavBar";
 
 export default async function Home() {
   return (
@@ -23,7 +23,10 @@ export default async function Home() {
         </div>
         <ContinueArrow />
       </section>
-      <About />
+
+      <section className="min-h-screen max-w-6xl px-4 py-6 sm:px-8 sm:py-12 bg-slate-50">
+        <About />
+      </section>
     </div>
   );
 }

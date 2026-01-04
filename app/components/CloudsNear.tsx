@@ -1,6 +1,6 @@
-import Image from 'next/image';
-import cloud1 from '@/public/cloud-1.png';
-import cloud2 from '@/public/cloud-2.png';
+import Image from "next/image";
+import cloud1 from "@/public/cloud-1.png";
+import cloud2 from "@/public/cloud-2.png";
 
 const clouds = Array.from({ length: 3 });
 
