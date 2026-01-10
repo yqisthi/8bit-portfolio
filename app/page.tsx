@@ -8,6 +8,7 @@ import CloudsNear from "./components/CloudsNear";
 import ContinueArrow from "./components/ContinueArrow";
 import GreetingsBalloon from "./components/GreetingsBalloon";
 import NavBar from "./components/NavBar";
+import Portfolio from "./components/portfolio/Portfolio";
 
 export default async function Home() {
   return (
@@ -26,6 +27,10 @@ export default async function Home() {
 
       <section className="min-h-screen max-w-6xl px-4 py-6 sm:px-8 sm:py-12 bg-slate-50">
         <About />
+      </section>
+
+      <section className="min-h-screen max-w-6xl px-4 py-6 sm:px-8 sm:py-12 bg-slate-50">
+        <Portfolio />
       </section>
     </div>
   );
