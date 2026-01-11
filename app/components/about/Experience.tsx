@@ -1,4 +1,3 @@
-import Image from "next/image";
 import cimbIcon from "@/public/cimb.png";
 import seaIcon from "@/public/sea.png";
 import hausIcon from "@/public/haus.png";
