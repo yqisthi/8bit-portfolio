@@ -1,16 +1,19 @@
+"use client";
+import Image from "next/image";
+import swordsIcon from "@/public/swords.png";
+import { QuestProps } from "./QuestCard";
+import QuestCard from "./QuestCard";
 import hausWebImage from "@/public/portfolio/haus-web.webp";
 import pharmaseaImage from "@/public/portfolio/pharmasea.webp";
 import kjabbImage from "@/public/portfolio/kjabb-mobile.webp";
 import pclImage from "@/public/portfolio/pcl-mobile.webp";
-import { QuestProps } from "./QuestCard";
-import QuestsGrid from "./QuestGrid";
 
 const quests: QuestProps[] = [
   {
     title: "Personal Credit Line",
     images: [pclImage],
     description:
-      "Mobile WebView loan application with collateral, fully customizable by admin portal.",
+      "Mobile WebView loan application with collateral, fully configurable by admin portal.",
     techStack: ["Next.js", "Golang", "Redis", "kafka", "Airflow", "GrowthBook"],
     demoLink:
       "https://play.google.com/store/apps/details?id=id.co.cimbniaga.mobile.android&hl=id&pli=1",
@@ -40,10 +43,36 @@ const quests: QuestProps[] = [
     githubLink:
       "https://github.com/Kedaireka-Informatika-Jepara/KJABB-Monitoring-Android",
   },
-
-  // Add more quests...
 ];
 
 export default function Portfolio() {
-  return <QuestsGrid quests={quests} />;
+  return (
+    <section className="w-full max-w-6xl mx-auto px-2 sm:px-4 py-4 sm:py-8">
+      <div className="text-center mb-8 flex w-full justify-center items-center gap-2">
+        <Image
+          src={swordsIcon}
+          alt={""}
+          width={40}
+          height={40}
+          className="w-12 sm:w-16"
+        />
+        <div className="text-xl sm:text-2xl text-green-600 font-bold">
+          QUESTS COMPLETED
+        </div>
+        <Image
+          src={swordsIcon}
+          alt={""}
+          width={40}
+          height={40}
+          className="w-12 sm:w-16"
+        />
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {quests.map((quest, index) => (
+          <QuestCard quest={quest} key={index} />
+        ))}
+      </div>
+    </section>
+  );
 }
