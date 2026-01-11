@@ -42,7 +42,7 @@ export default function ExperienceItem(props: ExperienceItemProps) {
           alt=""
           className={cn(
             "sm:hidden transition-transform",
-            isOpen ? "rotate-90" : "-rotate-90"
+            isOpen ? "-rotate-90" : "rotate-90"
           )}
         />
       </div>

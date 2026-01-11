@@ -32,7 +32,7 @@ const experienceItems: ExperienceItemProps[] = [
     icon: collegeIcon,
     date: "2020—2024",
     description:
-      "Computer Science graduate specializing in machine learning and Android development from internship experience.",
+      "Computer Science graduate specializing in machine learning for thesis and Android development from internship experience.",
     isLast: true,
   },
 ];
