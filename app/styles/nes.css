@@ -216,7 +216,6 @@ th {
 
 label {
   display: inline-block;
-  margin-bottom: 0.5rem;
 }
 
 button {
@@ -876,7 +875,7 @@ input[type="checkbox"] {
   border-image-outset: 2;
   position: relative;
   display: inline-block;
-  padding: 1rem 1.5rem;
+  padding: 1rem 1.1rem;
   margin: 8px;
   margin-bottom: 30px;
   background-color: #fff;

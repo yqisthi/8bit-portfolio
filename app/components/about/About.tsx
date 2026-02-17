@@ -5,7 +5,7 @@ export default function About() {
   return (
     <div className="nes-container is-rounded bg-slate-50">
       <div className="flex items-center w-full justify-center gap-2">
-        <div className=" text-xl sm:text-3xl text-center font-title title-blue">
+        <div className="text-xl sm:text-3xl text-center font-title title-blue">
           My Journey
         </div>
       </div>

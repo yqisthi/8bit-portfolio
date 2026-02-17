@@ -43,3 +43,18 @@
     4px 4px 0 #08304b,
     5px 5px 0 #08304b;
 }
+
+.title-yellow {
+  color: #f7d51d;
+  text-shadow: 
+    /* highlight bevel */
+    -1px -1px 0 #af9813,
+    /* outline */ 1px 0 0 #463c04,
+    0 1px 0 #463c04,
+    -1px 0 0 #463c04,
+    0 -1px 0 #463c04,
+    /* extrusion */ 2px 2px 0 #463c04,
+    3px 3px 0 #463c04,
+    4px 4px 0 #463c04,
+    5px 5px 0 #463c04;
+}

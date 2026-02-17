@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Pixel Portfolio</title>
+    <title>Contact Section Preview</title>
     <link
       href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap"
       rel="stylesheet"
@@ -16,556 +16,574 @@
       }
 
       body {
-        font-family: "Press Start+2P", cursive;
+        font-family: "Press Start 2P", cursive;
         background: #0f0f1e;
         color: #00ff41;
         overflow-x: hidden;
       }
 
-      /* Scanlines effect */
+      /* Scanlines */
       body::before {
         content: "";
         position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
+        inset: 0;
         background: repeating-linear-gradient(
           0deg,
-          rgba(0, 0, 0, 0.15),
-          rgba(0, 0, 0, 0.15) 1px,
+          rgba(0, 0, 0, 0.13) 0px,
+          rgba(0, 0, 0, 0.13) 1px,
           transparent 1px,
           transparent 2px
         );
         pointer-events: none;
-        z-index: 1000;
+        z-index: 9999;
       }
 
-      section {
+      /* ─── CONTACT SECTION ─── */
+      .contact {
         min-height: 100vh;
+        background: linear-gradient(135deg, #1a1a3e 0%, #0f0f1e 100%);
         display: flex;
+        flex-direction: column;
         align-items: center;
         justify-content: center;
-        padding: 2rem;
-        position: relative;
-      }
-
-      /* HERO SECTION - Game Menu Style */
-      .hero {
-        background: linear-gradient(135deg, #0f0f1e 0%, #1a1a3e 100%);
-        flex-direction: column;
+        padding: 4rem 2rem;
         gap: 3rem;
       }
 
-      .hero-title {
-        font-size: clamp(2rem, 8vw, 5rem);
+      .section-title {
+        font-size: clamp(1.2rem, 4vw, 2.5rem);
+        color: #ff00ff;
+        text-shadow: 3px 3px 0 #660066;
+        border-bottom: 4px solid #ff00ff;
+        padding-bottom: 1rem;
         text-align: center;
-        color: #00ff41;
-        text-shadow:
-          4px 4px 0 #003d1a,
-          8px 8px 0 rgba(0, 255, 65, 0.2);
-        animation: glitch 3s infinite;
-        line-height: 1.4;
       }
 
-      @keyframes glitch {
-        0%,
-        90%,
-        100% {
-          transform: translate(0);
-        }
-        92% {
-          transform: translate(-2px, 2px);
-        }
-        94% {
-          transform: translate(2px, -2px);
-        }
-        96% {
-          transform: translate(-2px, -2px);
-        }
+      /* ─── NPC DIALOG BOX ─── */
+      .dialog-wrapper {
+        width: 100%;
+        max-width: 760px;
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
       }
 
-      .hero-subtitle {
-        font-size: clamp(0.8rem, 2vw, 1.2rem);
+      .npc-row {
+        display: flex;
+        align-items: flex-end;
+        gap: 1.5rem;
+      }
+
+      /* Pixel character sprite */
+      .npc-sprite {
+        flex-shrink: 0;
+        width: 80px;
+        height: 80px;
+        image-rendering: pixelated;
+        position: relative;
+      }
+
+      .npc-sprite canvas {
+        width: 80px;
+        height: 80px;
+        image-rendering: pixelated;
+      }
+
+      /* Speech bubble */
+      .dialog-box {
+        background: #0f0f1e;
+        border: 4px solid #00d4ff;
+        padding: 1.5rem 2rem;
+        position: relative;
+        flex: 1;
+        box-shadow: 4px 4px 0 #003d5c;
+      }
+
+      /* Arrow pointing left toward sprite */
+      .dialog-box::before {
+        content: "";
+        position: absolute;
+        left: -16px;
+        bottom: 20px;
+        width: 0;
+        height: 0;
+        border-top: 8px solid transparent;
+        border-bottom: 8px solid transparent;
+        border-right: 16px solid #00d4ff;
+      }
+
+      .dialog-box::after {
+        content: "";
+        position: absolute;
+        left: -10px;
+        bottom: 22px;
+        width: 0;
+        height: 0;
+        border-top: 6px solid transparent;
+        border-bottom: 6px solid transparent;
+        border-right: 12px solid #0f0f1e;
+      }
+
+      .dialog-name {
+        font-size: 0.65rem;
         color: #00d4ff;
-        text-align: center;
-        animation: blink 2s infinite;
+        margin-bottom: 0.8rem;
+        letter-spacing: 2px;
+      }
+
+      .dialog-text {
+        font-size: clamp(0.55rem, 1.2vw, 0.75rem);
+        color: #00ff41;
+        line-height: 2;
+      }
+
+      .dialog-cursor {
+        display: inline-block;
+        width: 10px;
+        height: 14px;
+        background: #00ff41;
+        margin-left: 4px;
+        vertical-align: middle;
+        animation: blink 0.8s steps(1) infinite;
       }
 
       @keyframes blink {
         0%,
-        49% {
+        100% {
           opacity: 1;
         }
-        50%,
-        100% {
-          opacity: 0.3;
+        50% {
+          opacity: 0;
         }
       }
 
-      .menu-options {
-        display: flex;
-        flex-direction: column;
-        gap: 1.5rem;
-        margin-top: 2rem;
-      }
-
-      .menu-btn {
-        background: transparent;
-        border: 4px solid #00ff41;
-        color: #00ff41;
-        padding: 1.5rem 3rem;
-        font-family: "Press Start+2P", cursive;
-        font-size: clamp(0.7rem, 1.5vw, 1rem);
-        cursor: pointer;
-        position: relative;
-        transition: all 0.3s;
-        text-decoration: none;
-        display: inline-block;
-        text-align: center;
-      }
-
-      .menu-btn::before {
-        content: "▶";
-        position: absolute;
-        left: 1rem;
-        opacity: 0;
-        transition: opacity 0.3s;
-      }
-
-      .menu-btn:hover {
-        background: #00ff41;
-        color: #0f0f1e;
-        box-shadow: 0 0 20px #00ff41;
-        transform: translateX(10px);
-      }
-
-      .menu-btn:hover::before {
-        opacity: 1;
-      }
-
-      .pixel-corners {
-        position: absolute;
-        width: 40px;
-        height: 40px;
-      }
-
-      .pixel-corners.top-left {
-        top: 20px;
-        left: 20px;
-        border-top: 4px solid #00ff41;
-        border-left: 4px solid #00ff41;
-      }
-
-      .pixel-corners.top-right {
-        top: 20px;
-        right: 20px;
-        border-top: 4px solid #00ff41;
-        border-right: 4px solid #00ff41;
-      }
-
-      .pixel-corners.bottom-left {
-        bottom: 20px;
-        left: 20px;
-        border-bottom: 4px solid #00ff41;
-        border-left: 4px solid #00ff41;
-      }
-
-      .pixel-corners.bottom-right {
-        bottom: 20px;
-        right: 20px;
-        border-bottom: 4px solid #00ff41;
-        border-right: 4px solid #00ff41;
-      }
-
-      /* ABOUT/EXPERIENCE SECTION */
-      .about {
-        background: linear-gradient(135deg, #1a1a3e 0%, #0f0f1e 100%);
-        flex-direction: column;
-        align-items: flex-start;
-      }
-
-      .container {
-        max-width: 1200px;
-        width: 100%;
-      }
-
-      .section-title {
-        font-size: clamp(1.5rem, 4vw, 3rem);
-        color: #ff00ff;
-        margin-bottom: 3rem;
-        text-shadow: 3px 3px 0 #660066;
-        border-bottom: 4px solid #ff00ff;
-        padding-bottom: 1rem;
-        display: inline-block;
-      }
-
-      .about-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-        gap: 2rem;
-        margin-top: 2rem;
-      }
-
-      .info-box {
-        background: rgba(255, 0, 255, 0.1);
-        border: 3px solid #ff00ff;
-        padding: 2rem;
-        position: relative;
-      }
-
-      .info-box:hover {
-        border-color: #00ff41;
-      }
-
-      .info-box h3 {
-        color: #00d4ff;
-        font-size: clamp(0.8rem, 1.5vw, 1.2rem);
-        margin-bottom: 1rem;
-      }
-
-      .info-box p,
-      .info-box ul {
-        color: #00ff41;
-        font-size: clamp(0.6rem, 1vw, 0.8rem);
-        line-height: 1.8;
-      }
-
-      .info-box ul {
-        list-style: none;
-        padding-left: 0;
-      }
-
-      .info-box li {
-        margin-bottom: 0.8rem;
-        position: relative;
-        padding-left: 1.5rem;
-      }
-
-      .info-box li::before {
-        content: "■";
-        position: absolute;
-        left: 0;
-        color: #ff00ff;
-      }
-
-      /* PORTFOLIO SECTION */
-      .portfolio {
-        background: linear-gradient(135deg, #0f0f1e 0%, #1a1a3e 100%);
-        flex-direction: column;
-        align-items: flex-start;
-        padding: 4rem 2rem;
-      }
-
-      .portfolio-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-        gap: 2rem;
-        margin-top: 2rem;
-        width: 100%;
-      }
-
-      .project-card {
-        background: rgba(0, 212, 255, 0.05);
-        border: 3px solid #00d4ff;
-        overflow: hidden;
-        transition: all 0.3s;
-      }
-
-      .project-card:hover {
-        transform: translateY(-10px);
-        box-shadow: 0 10px 30px rgba(0, 212, 255, 0.3);
-        border-color: #00ff41;
-      }
-
-      .project-image {
-        width: 100%;
-        height: 200px;
-        background: linear-gradient(135deg, #003d5c 0%, #001f2e 100%);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 3rem;
-        border-bottom: 3px solid #00d4ff;
-      }
-
-      .project-content {
-        padding: 1.5rem;
-      }
-
-      .project-card h3 {
-        color: #00d4ff;
-        font-size: clamp(0.8rem, 1.5vw, 1.1rem);
-        margin-bottom: 1rem;
-      }
-
-      .project-card p {
-        color: #00ff41;
-        font-size: clamp(0.6rem, 1vw, 0.75rem);
-        line-height: 1.6;
-        margin-bottom: 1rem;
-      }
-
-      .tech-tags {
+      /* ─── SOCIAL LINK BUTTONS ─── */
+      .social-links {
         display: flex;
         flex-wrap: wrap;
-        gap: 0.5rem;
-        margin-top: 1rem;
+        gap: 1rem;
+        justify-content: center;
+        width: 100%;
+        max-width: 760px;
       }
 
-      .tech-tag {
+      .social-btn {
+        display: flex;
+        align-items: center;
+        gap: 0.8rem;
         background: transparent;
-        border: 2px solid #ff00ff;
-        color: #ff00ff;
-        padding: 0.3rem 0.8rem;
-        font-size: 0.6rem;
+        border: 3px solid #00ff41;
+        color: #00ff41;
+        padding: 1rem 1.5rem;
+        font-family: "Press Start 2P", cursive;
+        font-size: clamp(0.55rem, 1vw, 0.7rem);
+        text-decoration: none;
+        cursor: pointer;
+        transition: all 0.2s;
+        position: relative;
+        overflow: hidden;
       }
 
-      .pixel {
+      .social-btn::before {
+        content: "";
         position: absolute;
-        width: 8px;
-        height: 8px;
+        inset: 0;
         background: #00ff41;
-        opacity: 0.3;
-        animation: float 10s infinite;
+        transform: translateX(-101%);
+        transition: transform 0.2s;
+        z-index: 0;
       }
 
-      @keyframes float {
-        0%,
-        100% {
-          transform: translateY(0) translateX(0);
-        }
-        50% {
-          transform: translateY(-100px) translateX(50px);
-        }
+      .social-btn:hover::before {
+        transform: translateX(0);
+      }
+      .social-btn:hover {
+        color: #0f0f1e;
+        box-shadow: 0 0 16px #00ff41;
       }
 
-      .pixel:nth-child(2) {
-        left: 20%;
-        animation-delay: 2s;
-        background: #ff00ff;
+      .social-btn .icon,
+      .social-btn .label {
+        position: relative;
+        z-index: 1;
       }
-      .pixel:nth-child(3) {
-        left: 40%;
-        animation-delay: 4s;
+
+      .social-btn.github {
+        border-color: #00ff41;
+      }
+      .social-btn.linkedin {
+        border-color: #00d4ff;
+        color: #00d4ff;
+      }
+      .social-btn.linkedin::before {
         background: #00d4ff;
       }
-      .pixel:nth-child(4) {
-        left: 60%;
-        animation-delay: 1s;
-        background: #00ff41;
+      .social-btn.linkedin:hover {
+        color: #0f0f1e;
+        box-shadow: 0 0 16px #00d4ff;
       }
-      .pixel:nth-child(5) {
-        left: 80%;
-        animation-delay: 3s;
+      .social-btn.email {
+        border-color: #ff00ff;
+        color: #ff00ff;
+      }
+      .social-btn.email::before {
         background: #ff00ff;
       }
+      .social-btn.email:hover {
+        color: #0f0f1e;
+        box-shadow: 0 0 16px #ff00ff;
+      }
 
-      @media (max-width: 768px) {
-        .menu-btn {
-          padding: 1rem 2rem;
+      /* ─── CONTACT FORM (pixel terminal style) ─── */
+      .form-wrapper {
+        width: 100%;
+        max-width: 760px;
+        background: rgba(0, 255, 65, 0.04);
+        border: 3px solid #00ff41;
+        padding: 2rem;
+        box-shadow: 4px 4px 0 #003d1a;
+      }
+
+      .form-header {
+        font-size: 0.65rem;
+        color: #00d4ff;
+        margin-bottom: 1.5rem;
+        letter-spacing: 2px;
+      }
+
+      .form-header span {
+        color: #ff00ff;
+      }
+
+      .field-group {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+        margin-bottom: 1rem;
+      }
+
+      @media (max-width: 600px) {
+        .field-group {
+          grid-template-columns: 1fr;
         }
+        .npc-sprite {
+          width: 56px;
+          height: 56px;
+        }
+        .npc-sprite canvas {
+          width: 56px;
+          height: 56px;
+        }
+        .social-links {
+          flex-direction: column;
+        }
+        .social-btn {
+          justify-content: center;
+        }
+      }
+
+      .pixel-field {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+
+      .pixel-field label {
+        font-size: 0.55rem;
+        color: #ff00ff;
+        letter-spacing: 1px;
+      }
+
+      .pixel-field label::before {
+        content: "> ";
+        color: #00ff41;
+      }
+
+      .pixel-field input,
+      .pixel-field textarea {
+        background: #0f0f1e;
+        border: 2px solid #00ff41;
+        color: #00ff41;
+        font-family: "Press Start 2P", cursive;
+        font-size: 0.6rem;
+        padding: 0.8rem;
+        outline: none;
+        resize: none;
+        transition:
+          border-color 0.2s,
+          box-shadow 0.2s;
+        width: 100%;
+      }
+
+      .pixel-field input:focus,
+      .pixel-field textarea:focus {
+        border-color: #00d4ff;
+        box-shadow: 0 0 10px rgba(0, 212, 255, 0.3);
+      }
+
+      .pixel-field textarea {
+        height: 120px;
+      }
+
+      .submit-btn {
+        margin-top: 1.5rem;
+        width: 100%;
+        background: transparent;
+        border: 4px solid #ff00ff;
+        color: #ff00ff;
+        font-family: "Press Start 2P", cursive;
+        font-size: clamp(0.65rem, 1.5vw, 0.85rem);
+        padding: 1.2rem;
+        cursor: pointer;
+        transition: all 0.2s;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .submit-btn::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: #ff00ff;
+        transform: translateY(101%);
+        transition: transform 0.2s;
+        z-index: 0;
+      }
+
+      .submit-btn:hover::before {
+        transform: translateY(0);
+      }
+      .submit-btn:hover {
+        color: #0f0f1e;
+        box-shadow: 0 0 20px #ff00ff;
+      }
+      .submit-btn span {
+        position: relative;
+        z-index: 1;
+      }
+
+      /* Sent state */
+      .submit-btn.sent {
+        border-color: #00ff41;
+        color: #00ff41;
+        pointer-events: none;
+      }
+      .submit-btn.sent::before {
+        background: #00ff41;
+        transform: translateY(0);
+      }
+      .submit-btn.sent span {
+        color: #0f0f1e;
       }
     </style>
   </head>
   <body>
-    <!-- HERO SECTION -->
-    <section class="hero" id="hero">
-      <div class="pixel-corners top-left"></div>
-      <div class="pixel-corners top-right"></div>
-      <div class="pixel-corners bottom-left"></div>
-      <div class="pixel-corners bottom-right"></div>
+    <section class="contact" id="contact">
+      <h2 class="section-title">◆ CONTACT</h2>
 
-      <div class="pixel" style="top: 10%; left: 10%"></div>
-      <div class="pixel" style="top: 20%; left: 30%"></div>
-      <div class="pixel" style="top: 30%; left: 50%"></div>
-      <div class="pixel" style="top: 40%; left: 70%"></div>
-      <div class="pixel" style="top: 50%; left: 90%"></div>
-
-      <h1 class="hero-title">Yusuf Qisthi<br />PORTFOLIO</h1>
-      <p class="hero-subtitle">▼ PRESS START ▼</p>
-
-      <div class="menu-options">
-        <a href="#about" class="menu-btn">ABOUT / EXPERIENCE</a>
-        <a href="#portfolio" class="menu-btn">VIEW PROJECTS</a>
-        <a href="#contact" class="menu-btn">CONTACT</a>
-      </div>
-    </section>
-
-    <!-- ABOUT/EXPERIENCE SECTION -->
-    <section class="about" id="about">
-      <div class="container">
-        <h2 class="section-title">◆ ABOUT / EXPERIENCE</h2>
-
-        <div class="about-grid">
-          <div class="info-box">
-            <h3>▸ PROFILE</h3>
-            <p>
-              Passionate developer with a love for pixel art and retro gaming
-              aesthetics. Creating modern solutions with a nostalgic twist.
-            </p>
+      <!-- NPC DIALOG -->
+      <div class="dialog-wrapper">
+        <div class="npc-row">
+          <div class="npc-sprite">
+            <canvas id="npcCanvas" width="16" height="16"></canvas>
           </div>
-
-          <div class="info-box">
-            <h3>▸ SKILLS</h3>
-            <ul>
-              <li>Frontend Development</li>
-              <li>UI/UX Design</li>
-              <li>Pixel Art & Graphics</li>
-              <li>Game Development</li>
-              <li>Creative Coding</li>
-            </ul>
-          </div>
-
-          <div class="info-box">
-            <h3>▸ EXPERIENCE</h3>
-            <ul>
-              <li>Senior Developer - 2020-Present</li>
-              <li>UI Designer - 2018-2020</li>
-              <li>Junior Developer - 2016-2018</li>
-            </ul>
-          </div>
-
-          <div class="info-box">
-            <h3>▸ ACHIEVEMENTS</h3>
-            <ul>
-              <li>Built 50+ pixel-perfect projects</li>
-              <li>Open source contributor</li>
-              <li>Game jam winner 2023</li>
-              <li>Published indie game dev</li>
-            </ul>
+          <div class="dialog-box">
+            <p class="dialog-name">★ MYSTERIOUS DEV</p>
+            <p class="dialog-text" id="dialogText"></p>
           </div>
         </div>
       </div>
-    </section>
 
-    <!-- PORTFOLIO SECTION -->
-    <section class="portfolio" id="portfolio">
-      <div class="container">
-        <h2 class="section-title">◆ PORTFOLIO</h2>
+      <!-- SOCIAL LINKS -->
+      <div class="social-links">
+        <a href="mailto:you@email.com" class="social-btn email">
+          <span class="icon">✉</span>
+          <span class="label">EMAIL ME</span>
+        </a>
+        <a href="https://github.com/" target="_blank" class="social-btn github">
+          <span class="icon">⌥</span>
+          <span class="label">GITHUB</span>
+        </a>
+        <a
+          href="https://linkedin.com/"
+          target="_blank"
+          class="social-btn linkedin"
+        >
+          <span class="icon">◈</span>
+          <span class="label">LINKEDIN</span>
+        </a>
+      </div>
 
-        <div class="portfolio-grid">
-          <div class="project-card">
-            <div class="project-image">🎮</div>
-            <div class="project-content">
-              <h3>PROJECT ONE</h3>
-              <p>
-                A retro-style web application with pixel-perfect design and
-                smooth animations.
-              </p>
-              <div class="tech-tags">
-                <span class="tech-tag">HTML</span>
-                <span class="tech-tag">CSS</span>
-                <span class="tech-tag">JS</span>
-              </div>
-            </div>
+      <!-- CONTACT FORM -->
+      <div class="form-wrapper">
+        <p class="form-header">// SEND A <span>MESSAGE</span>_</p>
+        <div class="field-group">
+          <div class="pixel-field">
+            <label>NAME</label>
+            <input
+              type="text"
+              id="inputName"
+              placeholder="PLAYER_NAME"
+              autocomplete="off"
+            />
           </div>
-
-          <div class="project-card">
-            <div class="project-image">🕹️</div>
-            <div class="project-content">
-              <h3>PROJECT TWO</h3>
-              <p>
-                An interactive game built with modern web technologies and
-                classic aesthetics.
-              </p>
-              <div class="tech-tags">
-                <span class="tech-tag">REACT</span>
-                <span class="tech-tag">CANVAS</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="project-card">
-            <div class="project-image">👾</div>
-            <div class="project-content">
-              <h3>PROJECT THREE</h3>
-              <p>
-                Portfolio website generator with customizable pixel art themes.
-              </p>
-              <div class="tech-tags">
-                <span class="tech-tag">NODE</span>
-                <span class="tech-tag">API</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="project-card">
-            <div class="project-image">🎯</div>
-            <div class="project-content">
-              <h3>PROJECT FOUR</h3>
-              <p>Mobile game with retro graphics and challenging puzzles.</p>
-              <div class="tech-tags">
-                <span class="tech-tag">UNITY</span>
-                <span class="tech-tag">C#</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="project-card">
-            <div class="project-image">⚡</div>
-            <div class="project-content">
-              <h3>PROJECT FIVE</h3>
-              <p>E-commerce platform with pixel art visualization.</p>
-              <div class="tech-tags">
-                <span class="tech-tag">VUE</span>
-                <span class="tech-tag">API</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="project-card">
-            <div class="project-image">🌟</div>
-            <div class="project-content">
-              <h3>PROJECT SIX</h3>
-              <p>Social dashboard with real-time updates and retro UI.</p>
-              <div class="tech-tags">
-                <span class="tech-tag">NEXT</span>
-                <span class="tech-tag">SOCKET</span>
-              </div>
-            </div>
+          <div class="pixel-field">
+            <label>EMAIL</label>
+            <input
+              type="email"
+              id="inputEmail"
+              placeholder="player@world.com"
+              autocomplete="off"
+            />
           </div>
         </div>
+        <div class="pixel-field">
+          <label>MESSAGE</label>
+          <textarea
+            id="inputMessage"
+            placeholder="TYPE YOUR MESSAGE HERE..."
+          ></textarea>
+        </div>
+        <button class="submit-btn" id="submitBtn" onclick="handleSubmit()">
+          <span id="btnText">▶ SEND MESSAGE</span>
+        </button>
       </div>
     </section>
 
     <script>
-      // Smooth scrolling
-      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
-        anchor.addEventListener("click", function (e) {
-          e.preventDefault();
-          document.querySelector(this.getAttribute("href")).scrollIntoView({
-            behavior: "smooth",
-          });
-        });
-      });
+      /* ── Draw pixel NPC sprite ── */
+      const canvas = document.getElementById("npcCanvas");
+      const ctx = canvas.getContext("2d");
+      ctx.imageSmoothingEnabled = false;
 
-      // Pixel trail effect
-      document.addEventListener("mousemove", (e) => {
-        if (Math.random() > 0.95) {
-          const pixel = document.createElement("div");
-          pixel.style.cssText = `
-                    position: fixed;
-                    left: ${e.clientX}px;
-                    top: ${e.clientY}px;
-                    width: 4px;
-                    height: 4px;
-                    background: ${["#00ff41", "#ff00ff", "#00d4ff"][Math.floor(Math.random() * 3)]};
-                    pointer-events: none;
-                    z-index: 999;
-                    opacity: 0.6;
-                `;
-          document.body.appendChild(pixel);
+      const C = {
+        skin: "#f4c27f",
+        hair: "#3a1f00",
+        eye: "#1a1aff",
+        shirt: "#ff00ff",
+        pant: "#00d4ff",
+        shoe: "#222",
+        bg: null,
+      };
 
-          setTimeout(() => {
-            pixel.style.transition = "all 1s";
-            pixel.style.opacity = "0";
-            pixel.style.transform = "translateY(-50px)";
-          }, 10);
+      // 16x16 pixel grid: each row is 16 chars
+      // 0=bg, 1=hair, 2=skin, 3=eye, 4=shirt, 5=pant, 6=shoe
+      const sprite = [
+        "0000011110000000",
+        "0000122221000000",
+        "0001232321000000",
+        "0001222221000000",
+        "0000122221000000",
+        "0000044440000000",
+        "0004444444400000",
+        "0004444444400000",
+        "0004444444400000",
+        "0000445544000000",
+        "0000445544000000",
+        "0000455454000000",
+        "0000455454000000",
+        "0000665566000000",
+        "0000660066000000",
+        "0000000000000000",
+      ];
 
-          setTimeout(() => pixel.remove(), 1000);
+      const palette = [
+        "transparent",
+        C.hair,
+        C.skin,
+        C.eye,
+        C.shirt,
+        C.pant,
+        C.shoe,
+      ];
+
+      function drawSprite() {
+        ctx.clearRect(0, 0, 16, 16);
+        for (let y = 0; y < sprite.length; y++) {
+          for (let x = 0; x < sprite[y].length; x++) {
+            const p = parseInt(sprite[y][x]);
+            if (p === 0) continue;
+            ctx.fillStyle = palette[p];
+            ctx.fillRect(x, y, 1, 1);
+          }
         }
-      });
+      }
+
+      drawSprite();
+
+      // Blink animation
+      let blinkOn = true;
+      setInterval(() => {
+        blinkOn = !blinkOn;
+        // Re-draw with eye color toggled
+        const eyeRow = 2;
+        const eyeCols = [3, 5];
+        eyeCols.forEach((x) => {
+          ctx.fillStyle = blinkOn ? C.eye : C.skin;
+          ctx.fillRect(x, eyeRow, 1, 1);
+        });
+      }, 3000);
+
+      /* ── Typewriter dialog ── */
+      const messages = [
+        "Hey there, traveler! You've made it to the end of my world.",
+        "I'm always open to new quests, collaborations, and side missions!",
+        "Send me a message below, or find me in the digital realm via the links above.",
+        "Don't be shy — even the final boss started with one message. Let's connect!",
+      ];
+
+      let msgIdx = 0;
+      let charIdx = 0;
+      const dialogEl = document.getElementById("dialogText");
+
+      function typeWriter() {
+        const msg = messages[msgIdx];
+        if (charIdx < msg.length) {
+          dialogEl.innerHTML =
+            msg.substring(0, charIdx + 1) +
+            '<span class="dialog-cursor"></span>';
+          charIdx++;
+          setTimeout(typeWriter, 38);
+        } else {
+          // Pause then show next message
+          setTimeout(() => {
+            msgIdx = (msgIdx + 1) % messages.length;
+            charIdx = 0;
+            typeWriter();
+          }, 2800);
+        }
+      }
+
+      typeWriter();
+
+      /* ── Submit handler ── */
+      function handleSubmit() {
+        const name = document.getElementById("inputName").value.trim();
+        const email = document.getElementById("inputEmail").value.trim();
+        const message = document.getElementById("inputMessage").value.trim();
+
+        if (!name || !email || !message) {
+          // Shake effect on empty
+          const btn = document.getElementById("submitBtn");
+          btn.style.transform = "translateX(-6px)";
+          setTimeout(() => (btn.style.transform = "translateX(6px)"), 80);
+          setTimeout(() => (btn.style.transform = "translateX(0)"), 160);
+          return;
+        }
+
+        const btn = document.getElementById("submitBtn");
+        btn.classList.add("sent");
+        document.getElementById("btnText").textContent = "✔ MESSAGE SENT!";
+
+        // Reset after 3s
+        setTimeout(() => {
+          btn.classList.remove("sent");
+          document.getElementById("btnText").textContent = "▶ SEND MESSAGE";
+          document.getElementById("inputName").value = "";
+          document.getElementById("inputEmail").value = "";
+          document.getElementById("inputMessage").value = "";
+        }, 3000);
+      }
     </script>
   </body>
 </html>
