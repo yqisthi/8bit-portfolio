@@ -6,14 +6,14 @@ const clouds = Array.from({ length: 3 });
 
 export default function CloudsNear() {
   return (
-    <div className="absolute overflow-hidden inset-0 z-30 pointer-events-none">
+    <div className="absolute overflow-hidden inset-0 z-30 pointer-events-none ">
       {clouds.map((_, i) => (
         <div
           key={i}
-          className="cloud cloud--fast"
+          className={`cloud cloud--fast ${i > 2 ? "hidden md:block" : ""}`}
           style={{
-            top: `${30 + Math.random() * 20}%`,
-            opacity: 0.9,
+            top: `${25 + Math.random() * 20}vh`,
+            opacity: 0.8,
             transform: `scale(${1 + Math.random() * 0.6})`,
             animationDelay: `${-Math.random() * 60}s`,
           }}

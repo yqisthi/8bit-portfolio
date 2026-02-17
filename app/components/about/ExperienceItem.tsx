@@ -16,7 +16,7 @@ export default function ExperienceItem(props: ExperienceItemProps) {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <li className="relative mb-6 sm:mb-0 sm:mt-4">
+    <li className="relative mb-6 sm:mb-0 sm:mt-2">
       {!props.isLast && (
         <div className="absolute left-6 top-0 -bottom-9 w-0.5 bg-slate-500"></div>
       )}
@@ -26,7 +26,7 @@ export default function ExperienceItem(props: ExperienceItemProps) {
         onClick={() => setIsOpen(!isOpen)}
       >
         <Image width={48} src={props.icon} alt={""} />
-        <div className="text-base sm:text-lg flex-1">
+        <div className="text-base sm:text-lg flex-1 font-title">
           {props.title}
           <span className="hidden sm:inline-block text-base">
             &nbsp;| {props.date}
@@ -42,15 +42,15 @@ export default function ExperienceItem(props: ExperienceItemProps) {
           alt=""
           className={cn(
             "sm:hidden transition-transform",
-            isOpen ? "-rotate-90" : "rotate-90"
+            isOpen ? "-rotate-90" : "rotate-90",
           )}
         />
       </div>
 
       <div
         className={cn(
-          "text-xs sm:text-sm text-slate-700 mt-2 ml-14 sm:block",
-          isOpen ? "block" : "hidden"
+          "text-base sm:xl text-slate-700 font-semibold ml-14 sm:block mt-1 sm:mt-0",
+          isOpen ? "block" : "hidden",
         )}
       >
         {props.description}

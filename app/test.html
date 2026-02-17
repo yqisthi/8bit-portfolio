@@ -1,0 +1,589 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact Section Preview</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Press Start 2P", cursive;
+        background: #0f0f1e;
+        color: #00ff41;
+        overflow-x: hidden;
+      }
+
+      /* Scanlines */
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background: repeating-linear-gradient(
+          0deg,
+          rgba(0, 0, 0, 0.13) 0px,
+          rgba(0, 0, 0, 0.13) 1px,
+          transparent 1px,
+          transparent 2px
+        );
+        pointer-events: none;
+        z-index: 9999;
+      }
+
+      /* ─── CONTACT SECTION ─── */
+      .contact {
+        min-height: 100vh;
+        background: linear-gradient(135deg, #1a1a3e 0%, #0f0f1e 100%);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 4rem 2rem;
+        gap: 3rem;
+      }
+
+      .section-title {
+        font-size: clamp(1.2rem, 4vw, 2.5rem);
+        color: #ff00ff;
+        text-shadow: 3px 3px 0 #660066;
+        border-bottom: 4px solid #ff00ff;
+        padding-bottom: 1rem;
+        text-align: center;
+      }
+
+      /* ─── NPC DIALOG BOX ─── */
+      .dialog-wrapper {
+        width: 100%;
+        max-width: 760px;
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+      }
+
+      .npc-row {
+        display: flex;
+        align-items: flex-end;
+        gap: 1.5rem;
+      }
+
+      /* Pixel character sprite */
+      .npc-sprite {
+        flex-shrink: 0;
+        width: 80px;
+        height: 80px;
+        image-rendering: pixelated;
+        position: relative;
+      }
+
+      .npc-sprite canvas {
+        width: 80px;
+        height: 80px;
+        image-rendering: pixelated;
+      }
+
+      /* Speech bubble */
+      .dialog-box {
+        background: #0f0f1e;
+        border: 4px solid #00d4ff;
+        padding: 1.5rem 2rem;
+        position: relative;
+        flex: 1;
+        box-shadow: 4px 4px 0 #003d5c;
+      }
+
+      /* Arrow pointing left toward sprite */
+      .dialog-box::before {
+        content: "";
+        position: absolute;
+        left: -16px;
+        bottom: 20px;
+        width: 0;
+        height: 0;
+        border-top: 8px solid transparent;
+        border-bottom: 8px solid transparent;
+        border-right: 16px solid #00d4ff;
+      }
+
+      .dialog-box::after {
+        content: "";
+        position: absolute;
+        left: -10px;
+        bottom: 22px;
+        width: 0;
+        height: 0;
+        border-top: 6px solid transparent;
+        border-bottom: 6px solid transparent;
+        border-right: 12px solid #0f0f1e;
+      }
+
+      .dialog-name {
+        font-size: 0.65rem;
+        color: #00d4ff;
+        margin-bottom: 0.8rem;
+        letter-spacing: 2px;
+      }
+
+      .dialog-text {
+        font-size: clamp(0.55rem, 1.2vw, 0.75rem);
+        color: #00ff41;
+        line-height: 2;
+      }
+
+      .dialog-cursor {
+        display: inline-block;
+        width: 10px;
+        height: 14px;
+        background: #00ff41;
+        margin-left: 4px;
+        vertical-align: middle;
+        animation: blink 0.8s steps(1) infinite;
+      }
+
+      @keyframes blink {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0;
+        }
+      }
+
+      /* ─── SOCIAL LINK BUTTONS ─── */
+      .social-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        justify-content: center;
+        width: 100%;
+        max-width: 760px;
+      }
+
+      .social-btn {
+        display: flex;
+        align-items: center;
+        gap: 0.8rem;
+        background: transparent;
+        border: 3px solid #00ff41;
+        color: #00ff41;
+        padding: 1rem 1.5rem;
+        font-family: "Press Start 2P", cursive;
+        font-size: clamp(0.55rem, 1vw, 0.7rem);
+        text-decoration: none;
+        cursor: pointer;
+        transition: all 0.2s;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .social-btn::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: #00ff41;
+        transform: translateX(-101%);
+        transition: transform 0.2s;
+        z-index: 0;
+      }
+
+      .social-btn:hover::before {
+        transform: translateX(0);
+      }
+      .social-btn:hover {
+        color: #0f0f1e;
+        box-shadow: 0 0 16px #00ff41;
+      }
+
+      .social-btn .icon,
+      .social-btn .label {
+        position: relative;
+        z-index: 1;
+      }
+
+      .social-btn.github {
+        border-color: #00ff41;
+      }
+      .social-btn.linkedin {
+        border-color: #00d4ff;
+        color: #00d4ff;
+      }
+      .social-btn.linkedin::before {
+        background: #00d4ff;
+      }
+      .social-btn.linkedin:hover {
+        color: #0f0f1e;
+        box-shadow: 0 0 16px #00d4ff;
+      }
+      .social-btn.email {
+        border-color: #ff00ff;
+        color: #ff00ff;
+      }
+      .social-btn.email::before {
+        background: #ff00ff;
+      }
+      .social-btn.email:hover {
+        color: #0f0f1e;
+        box-shadow: 0 0 16px #ff00ff;
+      }
+
+      /* ─── CONTACT FORM (pixel terminal style) ─── */
+      .form-wrapper {
+        width: 100%;
+        max-width: 760px;
+        background: rgba(0, 255, 65, 0.04);
+        border: 3px solid #00ff41;
+        padding: 2rem;
+        box-shadow: 4px 4px 0 #003d1a;
+      }
+
+      .form-header {
+        font-size: 0.65rem;
+        color: #00d4ff;
+        margin-bottom: 1.5rem;
+        letter-spacing: 2px;
+      }
+
+      .form-header span {
+        color: #ff00ff;
+      }
+
+      .field-group {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+        margin-bottom: 1rem;
+      }
+
+      @media (max-width: 600px) {
+        .field-group {
+          grid-template-columns: 1fr;
+        }
+        .npc-sprite {
+          width: 56px;
+          height: 56px;
+        }
+        .npc-sprite canvas {
+          width: 56px;
+          height: 56px;
+        }
+        .social-links {
+          flex-direction: column;
+        }
+        .social-btn {
+          justify-content: center;
+        }
+      }
+
+      .pixel-field {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+
+      .pixel-field label {
+        font-size: 0.55rem;
+        color: #ff00ff;
+        letter-spacing: 1px;
+      }
+
+      .pixel-field label::before {
+        content: "> ";
+        color: #00ff41;
+      }
+
+      .pixel-field input,
+      .pixel-field textarea {
+        background: #0f0f1e;
+        border: 2px solid #00ff41;
+        color: #00ff41;
+        font-family: "Press Start 2P", cursive;
+        font-size: 0.6rem;
+        padding: 0.8rem;
+        outline: none;
+        resize: none;
+        transition:
+          border-color 0.2s,
+          box-shadow 0.2s;
+        width: 100%;
+      }
+
+      .pixel-field input:focus,
+      .pixel-field textarea:focus {
+        border-color: #00d4ff;
+        box-shadow: 0 0 10px rgba(0, 212, 255, 0.3);
+      }
+
+      .pixel-field textarea {
+        height: 120px;
+      }
+
+      .submit-btn {
+        margin-top: 1.5rem;
+        width: 100%;
+        background: transparent;
+        border: 4px solid #ff00ff;
+        color: #ff00ff;
+        font-family: "Press Start 2P", cursive;
+        font-size: clamp(0.65rem, 1.5vw, 0.85rem);
+        padding: 1.2rem;
+        cursor: pointer;
+        transition: all 0.2s;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .submit-btn::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: #ff00ff;
+        transform: translateY(101%);
+        transition: transform 0.2s;
+        z-index: 0;
+      }
+
+      .submit-btn:hover::before {
+        transform: translateY(0);
+      }
+      .submit-btn:hover {
+        color: #0f0f1e;
+        box-shadow: 0 0 20px #ff00ff;
+      }
+      .submit-btn span {
+        position: relative;
+        z-index: 1;
+      }
+
+      /* Sent state */
+      .submit-btn.sent {
+        border-color: #00ff41;
+        color: #00ff41;
+        pointer-events: none;
+      }
+      .submit-btn.sent::before {
+        background: #00ff41;
+        transform: translateY(0);
+      }
+      .submit-btn.sent span {
+        color: #0f0f1e;
+      }
+    </style>
+  </head>
+  <body>
+    <section class="contact" id="contact">
+      <h2 class="section-title">◆ CONTACT</h2>
+
+      <!-- NPC DIALOG -->
+      <div class="dialog-wrapper">
+        <div class="npc-row">
+          <div class="npc-sprite">
+            <canvas id="npcCanvas" width="16" height="16"></canvas>
+          </div>
+          <div class="dialog-box">
+            <p class="dialog-name">★ MYSTERIOUS DEV</p>
+            <p class="dialog-text" id="dialogText"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- SOCIAL LINKS -->
+      <div class="social-links">
+        <a href="mailto:you@email.com" class="social-btn email">
+          <span class="icon">✉</span>
+          <span class="label">EMAIL ME</span>
+        </a>
+        <a href="https://github.com/" target="_blank" class="social-btn github">
+          <span class="icon">⌥</span>
+          <span class="label">GITHUB</span>
+        </a>
+        <a
+          href="https://linkedin.com/"
+          target="_blank"
+          class="social-btn linkedin"
+        >
+          <span class="icon">◈</span>
+          <span class="label">LINKEDIN</span>
+        </a>
+      </div>
+
+      <!-- CONTACT FORM -->
+      <div class="form-wrapper">
+        <p class="form-header">// SEND A <span>MESSAGE</span>_</p>
+        <div class="field-group">
+          <div class="pixel-field">
+            <label>NAME</label>
+            <input
+              type="text"
+              id="inputName"
+              placeholder="PLAYER_NAME"
+              autocomplete="off"
+            />
+          </div>
+          <div class="pixel-field">
+            <label>EMAIL</label>
+            <input
+              type="email"
+              id="inputEmail"
+              placeholder="player@world.com"
+              autocomplete="off"
+            />
+          </div>
+        </div>
+        <div class="pixel-field">
+          <label>MESSAGE</label>
+          <textarea
+            id="inputMessage"
+            placeholder="TYPE YOUR MESSAGE HERE..."
+          ></textarea>
+        </div>
+        <button class="submit-btn" id="submitBtn" onclick="handleSubmit()">
+          <span id="btnText">▶ SEND MESSAGE</span>
+        </button>
+      </div>
+    </section>
+
+    <script>
+      /* ── Draw pixel NPC sprite ── */
+      const canvas = document.getElementById("npcCanvas");
+      const ctx = canvas.getContext("2d");
+      ctx.imageSmoothingEnabled = false;
+
+      const C = {
+        skin: "#f4c27f",
+        hair: "#3a1f00",
+        eye: "#1a1aff",
+        shirt: "#ff00ff",
+        pant: "#00d4ff",
+        shoe: "#222",
+        bg: null,
+      };
+
+      // 16x16 pixel grid: each row is 16 chars
+      // 0=bg, 1=hair, 2=skin, 3=eye, 4=shirt, 5=pant, 6=shoe
+      const sprite = [
+        "0000011110000000",
+        "0000122221000000",
+        "0001232321000000",
+        "0001222221000000",
+        "0000122221000000",
+        "0000044440000000",
+        "0004444444400000",
+        "0004444444400000",
+        "0004444444400000",
+        "0000445544000000",
+        "0000445544000000",
+        "0000455454000000",
+        "0000455454000000",
+        "0000665566000000",
+        "0000660066000000",
+        "0000000000000000",
+      ];
+
+      const palette = [
+        "transparent",
+        C.hair,
+        C.skin,
+        C.eye,
+        C.shirt,
+        C.pant,
+        C.shoe,
+      ];
+
+      function drawSprite() {
+        ctx.clearRect(0, 0, 16, 16);
+        for (let y = 0; y < sprite.length; y++) {
+          for (let x = 0; x < sprite[y].length; x++) {
+            const p = parseInt(sprite[y][x]);
+            if (p === 0) continue;
+            ctx.fillStyle = palette[p];
+            ctx.fillRect(x, y, 1, 1);
+          }
+        }
+      }
+
+      drawSprite();
+
+      // Blink animation
+      let blinkOn = true;
+      setInterval(() => {
+        blinkOn = !blinkOn;
+        // Re-draw with eye color toggled
+        const eyeRow = 2;
+        const eyeCols = [3, 5];
+        eyeCols.forEach((x) => {
+          ctx.fillStyle = blinkOn ? C.eye : C.skin;
+          ctx.fillRect(x, eyeRow, 1, 1);
+        });
+      }, 3000);
+
+      /* ── Typewriter dialog ── */
+      const messages = [
+        "Hey there, traveler! You've made it to the end of my world.",
+        "I'm always open to new quests, collaborations, and side missions!",
+        "Send me a message below, or find me in the digital realm via the links above.",
+        "Don't be shy — even the final boss started with one message. Let's connect!",
+      ];
+
+      let msgIdx = 0;
+      let charIdx = 0;
+      const dialogEl = document.getElementById("dialogText");
+
+      function typeWriter() {
+        const msg = messages[msgIdx];
+        if (charIdx < msg.length) {
+          dialogEl.innerHTML =
+            msg.substring(0, charIdx + 1) +
+            '<span class="dialog-cursor"></span>';
+          charIdx++;
+          setTimeout(typeWriter, 38);
+        } else {
+          // Pause then show next message
+          setTimeout(() => {
+            msgIdx = (msgIdx + 1) % messages.length;
+            charIdx = 0;
+            typeWriter();
+          }, 2800);
+        }
+      }
+
+      typeWriter();
+
+      /* ── Submit handler ── */
+      function handleSubmit() {
+        const name = document.getElementById("inputName").value.trim();
+        const email = document.getElementById("inputEmail").value.trim();
+        const message = document.getElementById("inputMessage").value.trim();
+
+        if (!name || !email || !message) {
+          // Shake effect on empty
+          const btn = document.getElementById("submitBtn");
+          btn.style.transform = "translateX(-6px)";
+          setTimeout(() => (btn.style.transform = "translateX(6px)"), 80);
+          setTimeout(() => (btn.style.transform = "translateX(0)"), 160);
+          return;
+        }
+
+        const btn = document.getElementById("submitBtn");
+        btn.classList.add("sent");
+        document.getElementById("btnText").textContent = "✔ MESSAGE SENT!";
+
+        // Reset after 3s
+        setTimeout(() => {
+          btn.classList.remove("sent");
+          document.getElementById("btnText").textContent = "▶ SEND MESSAGE";
+          document.getElementById("inputName").value = "";
+          document.getElementById("inputEmail").value = "";
+          document.getElementById("inputMessage").value = "";
+        }, 3000);
+      }
+    </script>
+  </body>
+</html>
