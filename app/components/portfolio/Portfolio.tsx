@@ -2,7 +2,9 @@ import { QuestProps } from "./QuestCard";
 import QuestCard from "./QuestCard";
 import hausWebImage from "@/public/portfolio/haus-web.webp";
 import pharmaseaImage from "@/public/portfolio/pharmasea.webp";
+import pharmaseaImage2 from "@/public/portfolio/pharmasea-2.webp";
 import kjabbImage from "@/public/portfolio/kjabb-mobile.webp";
+import kjabbImage2 from "@/public/portfolio/kjabb-mobile-2.webp";
 import pclImage from "@/public/portfolio/pcl-mobile.webp";
 
 const quests: QuestProps[] = [
@@ -25,7 +27,7 @@ const quests: QuestProps[] = [
   },
   {
     title: "Pharmasea",
-    images: [pharmaseaImage],
+    images: [pharmaseaImage, pharmaseaImage2],
     description:
       "Drugstore e-commerce with admin portal for Group Project. Optimized algorithm for finding best product, shipping, and pricing.",
     techStack: ["React.js", "tailwind", "Golang", "Redis"],
@@ -33,7 +35,7 @@ const quests: QuestProps[] = [
   },
   {
     title: "Pond Monitor",
-    images: [kjabbImage],
+    images: [kjabbImage, kjabbImage2],
     description:
       "Real-time water quality monitoring system with Android interface, Arduino-based sensors, and PHP API for data transmission.",
     techStack: ["Kotlin", "C++", "PHP"],
