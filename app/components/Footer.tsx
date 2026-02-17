@@ -1,6 +1,6 @@
 export default function Footer() {
   return (
-    <section className="bg-slate-50 max-w-6xl w-full py-6 border-t-3 border-slate-700">
+    <section className="bg-slate-50 w-full py-6 border-t-3 border-slate-700 font-title">
       <div className="flex items-center justify-center gap-8">
         <a
           href="mailto:yqisthi2002@gmail.com"

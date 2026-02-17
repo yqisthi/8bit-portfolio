@@ -1,6 +1,3 @@
-"use client";
-import Image from "next/image";
-import swordsIcon from "@/public/swords.png";
 import { QuestProps } from "./QuestCard";
 import QuestCard from "./QuestCard";
 import hausWebImage from "@/public/portfolio/haus-web.webp";
@@ -13,7 +10,7 @@ const quests: QuestProps[] = [
     title: "Personal Credit Line",
     images: [pclImage],
     description:
-      "Mobile WebView loan application with collateral, fully configurable by admin portal.",
+      "Mobile WebView loan application with collateral, fully configurable content by admin portal.",
     techStack: ["Next.js", "Golang", "Redis", "kafka", "Airflow", "GrowthBook"],
     demoLink:
       "https://play.google.com/store/apps/details?id=id.co.cimbniaga.mobile.android&hl=id&pli=1",
@@ -47,25 +44,9 @@ const quests: QuestProps[] = [
 
 export default function Portfolio() {
   return (
-    <section className="w-full max-w-6xl mx-auto px-2 sm:px-4 py-4 sm:py-8">
-      <div className="text-center mb-8 flex w-full justify-center items-center gap-2">
-        <Image
-          src={swordsIcon}
-          alt={""}
-          width={40}
-          height={40}
-          className="w-12 sm:w-16"
-        />
-        <div className="text-xl sm:text-2xl text-green-600 font-bold">
-          QUESTS COMPLETED
-        </div>
-        <Image
-          src={swordsIcon}
-          alt={""}
-          width={40}
-          height={40}
-          className="w-12 sm:w-16"
-        />
+    <section className="w-full max-w-6xl mx-auto px-2 sm:px-4 py-4 sm:py-8 bg-slate-50 nes-container is-rounded">
+      <div className="text-xl sm:text-3xl title-green font-bold font-title text-center mb-8 mt-2 flex w-full justify-center items-center">
+        QUESTS COMPLETED
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">

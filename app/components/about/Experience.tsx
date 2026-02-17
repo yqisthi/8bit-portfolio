@@ -38,9 +38,9 @@ const experienceItems: ExperienceItemProps[] = [
 
 export default function Experience() {
   return (
-    <section className="">
-      <h2 className="text-lg">Experience Progression:</h2>
-      <ol className="">
+    <section>
+      <h2 className="text-lg font-title mb-2">Experience Progression:</h2>
+      <ol>
         {experienceItems.map((val, _) => (
           <ExperienceItem {...val} key={val.title} />
         ))}

@@ -1,0 +1,45 @@
+.pixel-game-title {
+  color: white;
+  text-shadow:
+
+    /* highlight bevel */
+    -1px -1px 0 #bbb,
+    /* outline */ 1px 0 0 #000,
+    0 1px 0 #000,
+    -1px 0 0 #000,
+    0 -1px 0 #000,
+    /* extrusion */ 7px 7px 0 #000,
+    3px 3px 0 #000,
+    4px 4px 0 #000,
+    5px 5px 0 #000;
+}
+
+.title-green {
+  color: #92cc41;
+  text-shadow: 
+    /* highlight bevel */
+    -1px -1px 0 #5b8422,
+    /* outline */ 1px 0 0 #233609,
+    0 1px 0 #233609,
+    -1px 0 0 #233609,
+    0 -1px 0 #233609,
+    /* extrusion */ 2px 2px 0 #233609,
+    3px 3px 0 #233609,
+    4px 4px 0 #233609,
+    5px 5px 0 #233609;
+}
+
+.title-blue {
+  color: #209cee;
+  text-shadow: 
+    /* highlight bevel */
+    -1px -1px 0 #114f78,
+    /* outline */ 1px 0 0 #08304b,
+    0 1px 0 #08304b,
+    -1px 0 0 #08304b,
+    0 -1px 0 #08304b,
+    /* extrusion */ 2px 2px 0 #08304b,
+    3px 3px 0 #08304b,
+    4px 4px 0 #08304b,
+    5px 5px 0 #08304b;
+}

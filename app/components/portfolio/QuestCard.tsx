@@ -43,16 +43,16 @@ export default function QuestCard({ quest }: { quest: QuestProps }) {
 
       <div className="p-2 px-3 flex flex-col grow">
         <div className="mb-2">
-          <h3 className="text-lg  font-bold text-slate-900 mb-1">
+          <h3 className="text-lg  font-bold text-slate-900 mb-1 font-title">
             {quest.title}
           </h3>
-          <p className="text-xs tracking-tight text-slate-700 leading-relaxed line-clamp-6">
+          <p className="text-lg tracking-tight text-slate-700 font-semibold">
             {quest.description}
           </p>
         </div>
 
-        <div className="mb-4">
-          <p className="text-sm font-bold">Technologies:</p>
+        <div className="mb-4 font-title">
+          <p className="text-sm font-bold mb-2">Technologies:</p>
           <div className="flex flex-wrap gap-2">
             {quest.techStack.map((tech, i) => (
               <span
@@ -65,7 +65,7 @@ export default function QuestCard({ quest }: { quest: QuestProps }) {
           </div>
         </div>
 
-        <div className="flex flex-wrap gap-2 mt-auto">
+        <div className="flex flex-wrap gap-2 mt-auto font-title">
           {quest.demoLink && (
             <Link
               href={quest.demoLink}

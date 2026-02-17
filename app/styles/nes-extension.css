@@ -15,7 +15,13 @@
     height: 4px;
     margin-right: 8px;
     background-color: #fff;
-    box-shadow: -4px 0, 4px 0, -4px -4px #fff, 0 -4px, -8px -4px, -4px -8px,
+    box-shadow:
+      -4px 0,
+      4px 0,
+      -4px -4px #fff,
+      0 -4px,
+      -8px -4px,
+      -4px -8px,
       -8px -8px;
   }
 
@@ -27,8 +33,24 @@
 }
 
 .nes-pointer {
-  cursor: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAzElEQVRYR+2X0Q6AIAhF5f8/2jYXZkwEjNSVvVUjDpcrGgT7FUkI2D9xRfQETwNIiWO85wfINfQUEyxBG2ArsLwC0jioGt5zFcwF4OYDPi/mBYKm4t0U8ATgRm3ThFoAqkhNgWkA0jJLvaOVSs7j3qMnSgXWBMiWPXe94QqMBMBc1VZIvaTu5u5pQewq0EqNZvIEMCmxAawK0DNkay9QmfFNAJUXfgGgUkLaE7j/h8fnASkxHTz0DGIBMCnBeeM7AArpUd3mz2x3C7wADglA8BcWMZhZAAAAAElFTkSuQmCC) 14 0,
+  cursor:
+    url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAzElEQVRYR+2X0Q6AIAhF5f8/2jYXZkwEjNSVvVUjDpcrGgT7FUkI2D9xRfQETwNIiWO85wfINfQUEyxBG2ArsLwC0jioGt5zFcwF4OYDPi/mBYKm4t0U8ATgRm3ThFoAqkhNgWkA0jJLvaOVSs7j3qMnSgXWBMiWPXe94QqMBMBc1VZIvaTu5u5pQewq0EqNZvIEMCmxAawK0DNkay9QmfFNAJUXfgGgUkLaE7j/h8fnASkxHTz0DGIBMCnBeeM7AArpUd3mz2x3C7wADglA8BcWMZhZAAAAAElFTkSuQmCC)
+      14 0,
     pointer;
+}
+
+.nes-large-btn {
+  width: 250px;
+  padding: 1rem;
+  font-size: x-large;
+}
+
+@media (max-width: 767px) {
+  .nes-large-btn {
+    width: 200px;
+    padding: 0.75rem;
+    font-size: large;
+  }
 }
 
 .nes-custom-badge {
@@ -44,42 +66,70 @@
 
 .nes-custom-badge.golang-badge {
   color: #fff;
-  background-color: #00ADD8;
-  box-shadow: 0 0.25em #00ADD8, 0 -0.25em #00ADD8, 0.25em 0 #00ADD8, -0.25em 0 #00ADD8;
+  background-color: #00add8;
+  box-shadow:
+    0 0.25em #00add8,
+    0 -0.25em #00add8,
+    0.25em 0 #00add8,
+    -0.25em 0 #00add8;
 }
 
 .nes-custom-badge.next-badge {
   color: #fff;
   background-color: #000;
-  box-shadow: 0 0.25em #000, 0 -0.25em #000, 0.25em 0 #000, -0.25em 0 #000;
+  box-shadow:
+    0 0.25em #000,
+    0 -0.25em #000,
+    0.25em 0 #000,
+    -0.25em 0 #000;
 }
 
 .nes-custom-badge.python-badge {
   color: #000;
-  background-color: #FFDE57;
-  box-shadow: 0 0.25em #FFDE57, 0 -0.25em #FFDE57, 0.25em 0 #FFDE57, -0.25em 0 #FFDE57;
+  background-color: #ffde57;
+  box-shadow:
+    0 0.25em #ffde57,
+    0 -0.25em #ffde57,
+    0.25em 0 #ffde57,
+    -0.25em 0 #ffde57;
 }
 
 .nes-custom-badge.postgre-badge {
   color: #fff;
   background-color: #848484;
-  box-shadow: 0 0.25em #848484, 0 -0.25em #848484, 0.25em 0 #848484, -0.25em 0 #848484;
+  box-shadow:
+    0 0.25em #848484,
+    0 -0.25em #848484,
+    0.25em 0 #848484,
+    -0.25em 0 #848484;
 }
 
 .nes-custom-badge.tailwind-badge {
   color: #fff;
   background-color: #06b6d4;
-  box-shadow: 0 0.5em #06b6d4, 0 -0.5em #06b6d4, 0.5em 0 #06b6d4, -0.5em 0 #06b6d4;
+  box-shadow:
+    0 0.5em #06b6d4,
+    0 -0.5em #06b6d4,
+    0.5em 0 #06b6d4,
+    -0.5em 0 #06b6d4;
 }
 
 .nes-custom-badge.odoo-badge {
   color: #fff;
-  background-color: #714B67;
-  box-shadow: 0 0.25em #714B67, 0 -0.25em #714B67, 0.25em 0 #714B67, -0.25em 0 #714B67;
+  background-color: #714b67;
+  box-shadow:
+    0 0.25em #714b67,
+    0 -0.25em #714b67,
+    0.25em 0 #714b67,
+    -0.25em 0 #714b67;
 }
 
 .nes-custom-badge.kotlin-badge {
   color: #fff;
-  background-color: #7F52FF;
-  box-shadow: 0 0.25em #7F52FF, 0 -0.25em #7F52FF, 0.25em 0 #7F52FF, -0.25em 0 #7F52FF;
+  background-color: #7f52ff;
+  box-shadow:
+    0 0.25em #7f52ff,
+    0 -0.25em #7f52ff,
+    0.25em 0 #7f52ff,
+    -0.25em 0 #7f52ff;
 }

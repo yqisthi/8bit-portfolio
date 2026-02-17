@@ -1,0 +1,571 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pixel Portfolio</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Press Start+2P", cursive;
+        background: #0f0f1e;
+        color: #00ff41;
+        overflow-x: hidden;
+      }
+
+      /* Scanlines effect */
+      body::before {
+        content: "";
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: repeating-linear-gradient(
+          0deg,
+          rgba(0, 0, 0, 0.15),
+          rgba(0, 0, 0, 0.15) 1px,
+          transparent 1px,
+          transparent 2px
+        );
+        pointer-events: none;
+        z-index: 1000;
+      }
+
+      section {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 2rem;
+        position: relative;
+      }
+
+      /* HERO SECTION - Game Menu Style */
+      .hero {
+        background: linear-gradient(135deg, #0f0f1e 0%, #1a1a3e 100%);
+        flex-direction: column;
+        gap: 3rem;
+      }
+
+      .hero-title {
+        font-size: clamp(2rem, 8vw, 5rem);
+        text-align: center;
+        color: #00ff41;
+        text-shadow:
+          4px 4px 0 #003d1a,
+          8px 8px 0 rgba(0, 255, 65, 0.2);
+        animation: glitch 3s infinite;
+        line-height: 1.4;
+      }
+
+      @keyframes glitch {
+        0%,
+        90%,
+        100% {
+          transform: translate(0);
+        }
+        92% {
+          transform: translate(-2px, 2px);
+        }
+        94% {
+          transform: translate(2px, -2px);
+        }
+        96% {
+          transform: translate(-2px, -2px);
+        }
+      }
+
+      .hero-subtitle {
+        font-size: clamp(0.8rem, 2vw, 1.2rem);
+        color: #00d4ff;
+        text-align: center;
+        animation: blink 2s infinite;
+      }
+
+      @keyframes blink {
+        0%,
+        49% {
+          opacity: 1;
+        }
+        50%,
+        100% {
+          opacity: 0.3;
+        }
+      }
+
+      .menu-options {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+        margin-top: 2rem;
+      }
+
+      .menu-btn {
+        background: transparent;
+        border: 4px solid #00ff41;
+        color: #00ff41;
+        padding: 1.5rem 3rem;
+        font-family: "Press Start+2P", cursive;
+        font-size: clamp(0.7rem, 1.5vw, 1rem);
+        cursor: pointer;
+        position: relative;
+        transition: all 0.3s;
+        text-decoration: none;
+        display: inline-block;
+        text-align: center;
+      }
+
+      .menu-btn::before {
+        content: "▶";
+        position: absolute;
+        left: 1rem;
+        opacity: 0;
+        transition: opacity 0.3s;
+      }
+
+      .menu-btn:hover {
+        background: #00ff41;
+        color: #0f0f1e;
+        box-shadow: 0 0 20px #00ff41;
+        transform: translateX(10px);
+      }
+
+      .menu-btn:hover::before {
+        opacity: 1;
+      }
+
+      .pixel-corners {
+        position: absolute;
+        width: 40px;
+        height: 40px;
+      }
+
+      .pixel-corners.top-left {
+        top: 20px;
+        left: 20px;
+        border-top: 4px solid #00ff41;
+        border-left: 4px solid #00ff41;
+      }
+
+      .pixel-corners.top-right {
+        top: 20px;
+        right: 20px;
+        border-top: 4px solid #00ff41;
+        border-right: 4px solid #00ff41;
+      }
+
+      .pixel-corners.bottom-left {
+        bottom: 20px;
+        left: 20px;
+        border-bottom: 4px solid #00ff41;
+        border-left: 4px solid #00ff41;
+      }
+
+      .pixel-corners.bottom-right {
+        bottom: 20px;
+        right: 20px;
+        border-bottom: 4px solid #00ff41;
+        border-right: 4px solid #00ff41;
+      }
+
+      /* ABOUT/EXPERIENCE SECTION */
+      .about {
+        background: linear-gradient(135deg, #1a1a3e 0%, #0f0f1e 100%);
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .container {
+        max-width: 1200px;
+        width: 100%;
+      }
+
+      .section-title {
+        font-size: clamp(1.5rem, 4vw, 3rem);
+        color: #ff00ff;
+        margin-bottom: 3rem;
+        text-shadow: 3px 3px 0 #660066;
+        border-bottom: 4px solid #ff00ff;
+        padding-bottom: 1rem;
+        display: inline-block;
+      }
+
+      .about-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+        margin-top: 2rem;
+      }
+
+      .info-box {
+        background: rgba(255, 0, 255, 0.1);
+        border: 3px solid #ff00ff;
+        padding: 2rem;
+        position: relative;
+      }
+
+      .info-box:hover {
+        border-color: #00ff41;
+      }
+
+      .info-box h3 {
+        color: #00d4ff;
+        font-size: clamp(0.8rem, 1.5vw, 1.2rem);
+        margin-bottom: 1rem;
+      }
+
+      .info-box p,
+      .info-box ul {
+        color: #00ff41;
+        font-size: clamp(0.6rem, 1vw, 0.8rem);
+        line-height: 1.8;
+      }
+
+      .info-box ul {
+        list-style: none;
+        padding-left: 0;
+      }
+
+      .info-box li {
+        margin-bottom: 0.8rem;
+        position: relative;
+        padding-left: 1.5rem;
+      }
+
+      .info-box li::before {
+        content: "■";
+        position: absolute;
+        left: 0;
+        color: #ff00ff;
+      }
+
+      /* PORTFOLIO SECTION */
+      .portfolio {
+        background: linear-gradient(135deg, #0f0f1e 0%, #1a1a3e 100%);
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 4rem 2rem;
+      }
+
+      .portfolio-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+        margin-top: 2rem;
+        width: 100%;
+      }
+
+      .project-card {
+        background: rgba(0, 212, 255, 0.05);
+        border: 3px solid #00d4ff;
+        overflow: hidden;
+        transition: all 0.3s;
+      }
+
+      .project-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 10px 30px rgba(0, 212, 255, 0.3);
+        border-color: #00ff41;
+      }
+
+      .project-image {
+        width: 100%;
+        height: 200px;
+        background: linear-gradient(135deg, #003d5c 0%, #001f2e 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 3rem;
+        border-bottom: 3px solid #00d4ff;
+      }
+
+      .project-content {
+        padding: 1.5rem;
+      }
+
+      .project-card h3 {
+        color: #00d4ff;
+        font-size: clamp(0.8rem, 1.5vw, 1.1rem);
+        margin-bottom: 1rem;
+      }
+
+      .project-card p {
+        color: #00ff41;
+        font-size: clamp(0.6rem, 1vw, 0.75rem);
+        line-height: 1.6;
+        margin-bottom: 1rem;
+      }
+
+      .tech-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-top: 1rem;
+      }
+
+      .tech-tag {
+        background: transparent;
+        border: 2px solid #ff00ff;
+        color: #ff00ff;
+        padding: 0.3rem 0.8rem;
+        font-size: 0.6rem;
+      }
+
+      .pixel {
+        position: absolute;
+        width: 8px;
+        height: 8px;
+        background: #00ff41;
+        opacity: 0.3;
+        animation: float 10s infinite;
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0) translateX(0);
+        }
+        50% {
+          transform: translateY(-100px) translateX(50px);
+        }
+      }
+
+      .pixel:nth-child(2) {
+        left: 20%;
+        animation-delay: 2s;
+        background: #ff00ff;
+      }
+      .pixel:nth-child(3) {
+        left: 40%;
+        animation-delay: 4s;
+        background: #00d4ff;
+      }
+      .pixel:nth-child(4) {
+        left: 60%;
+        animation-delay: 1s;
+        background: #00ff41;
+      }
+      .pixel:nth-child(5) {
+        left: 80%;
+        animation-delay: 3s;
+        background: #ff00ff;
+      }
+
+      @media (max-width: 768px) {
+        .menu-btn {
+          padding: 1rem 2rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- HERO SECTION -->
+    <section class="hero" id="hero">
+      <div class="pixel-corners top-left"></div>
+      <div class="pixel-corners top-right"></div>
+      <div class="pixel-corners bottom-left"></div>
+      <div class="pixel-corners bottom-right"></div>
+
+      <div class="pixel" style="top: 10%; left: 10%"></div>
+      <div class="pixel" style="top: 20%; left: 30%"></div>
+      <div class="pixel" style="top: 30%; left: 50%"></div>
+      <div class="pixel" style="top: 40%; left: 70%"></div>
+      <div class="pixel" style="top: 50%; left: 90%"></div>
+
+      <h1 class="hero-title">Yusuf Qisthi<br />PORTFOLIO</h1>
+      <p class="hero-subtitle">▼ PRESS START ▼</p>
+
+      <div class="menu-options">
+        <a href="#about" class="menu-btn">ABOUT / EXPERIENCE</a>
+        <a href="#portfolio" class="menu-btn">VIEW PROJECTS</a>
+        <a href="#contact" class="menu-btn">CONTACT</a>
+      </div>
+    </section>
+
+    <!-- ABOUT/EXPERIENCE SECTION -->
+    <section class="about" id="about">
+      <div class="container">
+        <h2 class="section-title">◆ ABOUT / EXPERIENCE</h2>
+
+        <div class="about-grid">
+          <div class="info-box">
+            <h3>▸ PROFILE</h3>
+            <p>
+              Passionate developer with a love for pixel art and retro gaming
+              aesthetics. Creating modern solutions with a nostalgic twist.
+            </p>
+          </div>
+
+          <div class="info-box">
+            <h3>▸ SKILLS</h3>
+            <ul>
+              <li>Frontend Development</li>
+              <li>UI/UX Design</li>
+              <li>Pixel Art & Graphics</li>
+              <li>Game Development</li>
+              <li>Creative Coding</li>
+            </ul>
+          </div>
+
+          <div class="info-box">
+            <h3>▸ EXPERIENCE</h3>
+            <ul>
+              <li>Senior Developer - 2020-Present</li>
+              <li>UI Designer - 2018-2020</li>
+              <li>Junior Developer - 2016-2018</li>
+            </ul>
+          </div>
+
+          <div class="info-box">
+            <h3>▸ ACHIEVEMENTS</h3>
+            <ul>
+              <li>Built 50+ pixel-perfect projects</li>
+              <li>Open source contributor</li>
+              <li>Game jam winner 2023</li>
+              <li>Published indie game dev</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PORTFOLIO SECTION -->
+    <section class="portfolio" id="portfolio">
+      <div class="container">
+        <h2 class="section-title">◆ PORTFOLIO</h2>
+
+        <div class="portfolio-grid">
+          <div class="project-card">
+            <div class="project-image">🎮</div>
+            <div class="project-content">
+              <h3>PROJECT ONE</h3>
+              <p>
+                A retro-style web application with pixel-perfect design and
+                smooth animations.
+              </p>
+              <div class="tech-tags">
+                <span class="tech-tag">HTML</span>
+                <span class="tech-tag">CSS</span>
+                <span class="tech-tag">JS</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="project-card">
+            <div class="project-image">🕹️</div>
+            <div class="project-content">
+              <h3>PROJECT TWO</h3>
+              <p>
+                An interactive game built with modern web technologies and
+                classic aesthetics.
+              </p>
+              <div class="tech-tags">
+                <span class="tech-tag">REACT</span>
+                <span class="tech-tag">CANVAS</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="project-card">
+            <div class="project-image">👾</div>
+            <div class="project-content">
+              <h3>PROJECT THREE</h3>
+              <p>
+                Portfolio website generator with customizable pixel art themes.
+              </p>
+              <div class="tech-tags">
+                <span class="tech-tag">NODE</span>
+                <span class="tech-tag">API</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="project-card">
+            <div class="project-image">🎯</div>
+            <div class="project-content">
+              <h3>PROJECT FOUR</h3>
+              <p>Mobile game with retro graphics and challenging puzzles.</p>
+              <div class="tech-tags">
+                <span class="tech-tag">UNITY</span>
+                <span class="tech-tag">C#</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="project-card">
+            <div class="project-image">⚡</div>
+            <div class="project-content">
+              <h3>PROJECT FIVE</h3>
+              <p>E-commerce platform with pixel art visualization.</p>
+              <div class="tech-tags">
+                <span class="tech-tag">VUE</span>
+                <span class="tech-tag">API</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="project-card">
+            <div class="project-image">🌟</div>
+            <div class="project-content">
+              <h3>PROJECT SIX</h3>
+              <p>Social dashboard with real-time updates and retro UI.</p>
+              <div class="tech-tags">
+                <span class="tech-tag">NEXT</span>
+                <span class="tech-tag">SOCKET</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <script>
+      // Smooth scrolling
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          e.preventDefault();
+          document.querySelector(this.getAttribute("href")).scrollIntoView({
+            behavior: "smooth",
+          });
+        });
+      });
+
+      // Pixel trail effect
+      document.addEventListener("mousemove", (e) => {
+        if (Math.random() > 0.95) {
+          const pixel = document.createElement("div");
+          pixel.style.cssText = `
+                    position: fixed;
+                    left: ${e.clientX}px;
+                    top: ${e.clientY}px;
+                    width: 4px;
+                    height: 4px;
+                    background: ${["#00ff41", "#ff00ff", "#00d4ff"][Math.floor(Math.random() * 3)]};
+                    pointer-events: none;
+                    z-index: 999;
+                    opacity: 0.6;
+                `;
+          document.body.appendChild(pixel);
+
+          setTimeout(() => {
+            pixel.style.transition = "all 1s";
+            pixel.style.opacity = "0";
+            pixel.style.transform = "translateY(-50px)";
+          }, 10);
+
+          setTimeout(() => pixel.remove(), 1000);
+        }
+      });
+    </script>
+  </body>
+</html>
