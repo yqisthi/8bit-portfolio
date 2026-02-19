@@ -19,7 +19,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "The Yusuf Chronicles",
+  title: "The Yusuf Adventures",
   description: "Yusuf Qisthi Portfolio",
 };
 
