@@ -23,7 +23,7 @@ const menus = [
 
 export default function MainMenu() {
   return (
-    <div className="flex flex-col items-center w-full my-auto translate-y-30 md:translate-y-10">
+    <div className="flex flex-col items-center w-full my-auto translate-y-30 md:translate-y-10 pb-20">
       <div className="pixel-game-title text-3xl sm:text-4xl md:text-6xl text-center leading-14 md:leading-24">
         <h1>The Yusuf</h1>
         <h1>Adventures</h1>

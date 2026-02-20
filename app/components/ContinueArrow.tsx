@@ -8,6 +8,7 @@ export default function ContinueArrow() {
   return (
     <Link
       href="#profile"
+      className="[@media(min-height:700px)]:block hidden"
       onClick={(e) => {
         e.preventDefault();
         document.querySelector("#profile")?.scrollIntoView({
