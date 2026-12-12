@@ -32,17 +32,22 @@ const experienceItems: ExperienceItemProps[] = [
     date: "2020—2024",
     description:
       "Computer Science graduate specializing in machine learning for thesis and Android development from internship experience.",
-    isLast: true,
   },
 ];
 
 export default function Experience() {
   return (
-    <section>
-      <h2 className="text-lg font-title mb-2">Experience Progression:</h2>
-      <ol>
-        {experienceItems.map((val, _) => (
-          <ExperienceItem {...val} key={val.title} />
+    <section className="experience-section" aria-labelledby="experience-title">
+      <h3 className="subsection-heading" id="experience-title">
+        Experience progression
+      </h3>
+      <ol className="experience-list">
+        {experienceItems.map((item, index) => (
+          <ExperienceItem
+            {...item}
+            isLast={index === experienceItems.length - 1}
+            key={item.title}
+          />
         ))}
       </ol>
     </section>

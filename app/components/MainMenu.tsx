@@ -1,52 +1,40 @@
-"use client";
-
-import Link from "next/link";
-import { cn } from "../util";
-
 const menus = [
   {
     href: "#profile",
-    child: "Profile",
+    label: "Profile",
     classname: "is-primary",
   },
   {
     href: "#quest",
-    child: "Quest",
+    label: "Quest",
     classname: "is-success",
   },
   {
     href: "#contact",
-    child: "Contact",
+    label: "Contact",
     classname: "is-warning",
   },
 ];
 
 export default function MainMenu() {
   return (
-    <div className="flex flex-col items-center w-full my-auto translate-y-30 md:translate-y-10 pb-20">
-      <div className="pixel-game-title text-3xl sm:text-4xl md:text-6xl text-center leading-14 md:leading-24">
-        <h1>The Yusuf</h1>
-        <h1>Adventures</h1>
-      </div>
+    <header className="hero-content w-full max-w-7xl px-5 sm:px-8">
+      <h1 id="hero-title" className="pixel-game-title hero-title">
+        <span>The Yusuf</span>
+        <span>Adventures</span>
+      </h1>
 
-      <div className="w-full flex flex-col items-center gap-5 mt-16">
+      <nav className="hero-menu" aria-label="Main navigation">
         {menus.map((menu) => (
-          <Link
+          <a
             key={menu.href}
             href={menu.href}
-            className={cn("nes-large-btn nes-btn", menu.classname)}
-            onClick={(e) => {
-              e.preventDefault();
-              document.querySelector(menu.href)?.scrollIntoView({
-                behavior: "smooth",
-                block: "start",
-              });
-            }}
+            className={`hero-menu__item nes-btn ${menu.classname}`}
           >
-            {menu.child}
-          </Link>
+            {menu.label}
+          </a>
         ))}
-      </div>
-    </div>
+      </nav>
+    </header>
   );
 }

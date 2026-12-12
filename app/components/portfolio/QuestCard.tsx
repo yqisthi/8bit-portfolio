@@ -1,7 +1,7 @@
 "use client";
 import { useState, useEffect } from "react";
-import Image, { StaticImageData } from "next/image";
-import Link from "next/link";
+import Image from "next/image";
+import type { StaticImageData } from "next/image";
 
 export interface QuestProps {
   title: string;
@@ -14,78 +14,100 @@ export interface QuestProps {
 
 export default function QuestCard({ quest }: { quest: QuestProps }) {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
+  const imageCount = quest.images.length;
 
   useEffect(() => {
-    if (quest.images.length <= 1) return;
+    if (imageCount <= 1) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return;
+    }
 
     const interval = setInterval(() => {
-      setCurrentImageIndex((prev) => (prev + 1) % quest.images.length);
+      setCurrentImageIndex((prev) => (prev + 1) % imageCount);
     }, 2000);
 
     return () => clearInterval(interval);
-  }, [quest.images.length]);
+  }, [imageCount]);
 
   return (
-    <div className="border-4 border-slate-800 bg-slate-50 shadow-lg overflow-hidden hover:shadow-xl transition-shadow flex flex-col">
-      <div className="relative w-full aspect-4/3 bg-slate-200 border-b-4 border-slate-800">
+    <article className="quest-card">
+      <div
+        className="quest-card__visual"
+        aria-label={`${quest.title} screenshots`}
+        role="region"
+      >
         {quest.images.map((image, idx) => (
           <Image
             key={idx}
             src={image}
-            alt={`${quest.title} - Screenshot ${idx + 1}`}
-            className={` absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ease-in-out ${
-              idx === currentImageIndex ? "opacity-100" : "opacity-0"
-            }`}
+            alt={
+              idx === currentImageIndex
+                ? `${quest.title} - Screenshot ${idx + 1}`
+                : ""
+            }
+            fill
+            className={`quest-card__image ${idx === currentImageIndex ? "opacity-100" : "opacity-0"}`}
             sizes="(max-width: 768px) 100vw, 50vw"
           />
         ))}
-      </div>
-
-      <div className="p-2 px-3 flex flex-col grow">
-        <div className="mb-2">
-          <h3 className="text-lg  font-bold text-slate-900 mb-1 font-title">
-            {quest.title}
-          </h3>
-          <p className="text-lg tracking-tight text-slate-700 font-semibold">
-            {quest.description}
-          </p>
-        </div>
-
-        <div className="mb-4 font-title">
-          <p className="text-sm font-bold mb-2">Technologies:</p>
-          <div className="flex flex-wrap gap-2">
-            {quest.techStack.map((tech, i) => (
-              <span
-                key={i}
-                className="px-2 py-1 text-xs bg-slate-800 text-white border-2 border-slate-900"
-              >
-                • {tech}
-              </span>
+        {imageCount > 1 && (
+          <div
+            className="quest-card__dots"
+            role="tablist"
+            aria-label="Screenshots"
+          >
+            {quest.images.map((_, idx) => (
+              <button
+                key={idx}
+                type="button"
+                className="quest-card__dot"
+                role="tab"
+                aria-label={`Show screenshot ${idx + 1}`}
+                aria-selected={idx === currentImageIndex}
+                onClick={() => setCurrentImageIndex(idx)}
+              />
             ))}
           </div>
+        )}
+      </div>
+
+      <div className="quest-card__body">
+        <div>
+          <h3 className="quest-card__title">{quest.title}</h3>
+          <p className="quest-card__description">{quest.description}</p>
         </div>
 
-        <div className="flex flex-wrap gap-2 mt-auto font-title">
+        <div className="quest-card__tech" aria-label="Technologies used">
+          {quest.techStack.map((tech) => (
+            <span key={tech}>• {tech}</span>
+          ))}
+        </div>
+
+        <div className="quest-card__actions">
           {quest.demoLink && (
-            <Link
+            <a
               href={quest.demoLink}
+              aria-label={`Demo for ${quest.title}`}
               className="nes-btn is-success"
               target="_blank"
+              rel="noreferrer"
             >
               Demo
-            </Link>
+            </a>
           )}
           {quest.githubLink && (
-            <Link
+            <a
               href={quest.githubLink}
+              aria-label={`Code for ${quest.title}`}
               className="nes-btn is-primary"
               target="_blank"
+              rel="noreferrer"
             >
               Code
-            </Link>
+            </a>
           )}
         </div>
       </div>
-    </div>
+    </article>
   );
 }

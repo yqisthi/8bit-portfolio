@@ -1,5 +1,3 @@
-"use server";
-
 import About from "./components/about/About";
 import CloudsFar from "./components/CloudsFar";
 import CloudsMid from "./components/CloudsMid";
@@ -10,35 +8,39 @@ import Footer from "./components/Footer";
 import MainMenu from "./components/MainMenu";
 import Portfolio from "./components/portfolio/Portfolio";
 
-export default async function Home() {
+export default function Home() {
   return (
-    <div className="flex flex-col min-h-screen items-center justify-center  bg-linear-to-b from-sky-200 to-emerald-100 font-body">
-      <CloudsFar />
-      <CloudsMid />
-      <CloudsNear />
-      <section className="relative flex min-h-screen w-full max-w-6xl flex-col items-center sm:items-start z-50 font-title">
-        <MainMenu />
+    <div className="site-shell font-body">
+      <div className="world-background" aria-hidden="true">
+        <CloudsFar />
+        <CloudsMid />
+        <CloudsNear />
+      </div>
 
-        <ContinueArrow />
-      </section>
+      <main className="relative z-40 w-full overflow-hidden">
+        <section
+          aria-labelledby="hero-title"
+          className="hero-shell relative w-full flex-col items-center font-title"
+        >
+          <MainMenu />
+          <ContinueArrow />
+        </section>
 
-      <section className="max-w-6xl px-4 py-6 sm:px-8 sm:py-12" id="profile">
-        <About />
-      </section>
+        <div className="content-shell">
+          <section className="content-section" id="profile">
+            <About />
+          </section>
 
-      <section
-        className="min-h-screen max-w-6xl px-4 pb-6 sm:px-8 sm:py-12"
-        id="quest"
-      >
-        <Portfolio />
-      </section>
+          <section className="content-section" id="quest">
+            <Portfolio />
+          </section>
 
-      <section
-        className="max-w-6xl px-4 pb-6 sm:px-8 sm:py-12 w-full"
-        id="contact"
-      >
-        <Contact />
-      </section>
+          <section className="content-section" id="contact">
+            <Contact />
+          </section>
+        </div>
+      </main>
+
       <Footer />
     </div>
   );

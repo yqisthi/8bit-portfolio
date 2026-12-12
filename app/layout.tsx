@@ -6,6 +6,7 @@ import "@/app/styles/nes.css";
 import "@/app/styles/nes-extension.css";
 import "@/app/styles/cloud.css";
 import "@/app/styles/font.css";
+import "@/app/styles/theme.css";
 
 const pressStart2P = Press_Start_2P({
   weight: "400",
@@ -19,8 +20,9 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "The Yusuf Adventures",
-  description: "Yusuf Qisthi Portfolio",
+  title: "The Yusuf Adventures | Full-stack developer",
+  description:
+    "The portfolio and quest log of Yusuf Qisthi, a full-stack developer from Indonesia.",
 };
 
 export default function RootLayout({

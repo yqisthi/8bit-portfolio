@@ -1,26 +1,42 @@
 "use client";
 
-import Image from "next/image";
-import arrowIcon from "@/public/arrow.png";
-import Link from "next/link";
+import type { MouseEvent } from "react";
+
+function handleJourneyClick(event: MouseEvent<HTMLAnchorElement>) {
+  const profileSection = document.getElementById("profile");
+
+  if (!profileSection) return;
+
+  event.preventDefault();
+  profileSection.scrollIntoView({
+    behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      ? "auto"
+      : "smooth",
+    block: "start",
+  });
+  window.history.replaceState(null, "", "#profile");
+}
 
 export default function ContinueArrow() {
   return (
-    <Link
+    <a
       href="#profile"
-      className="[@media(min-height:700px)]:block hidden"
-      onClick={(e) => {
-        e.preventDefault();
-        document.querySelector("#profile")?.scrollIntoView({
-          behavior: "smooth",
-          block: "start",
-        });
-      }}
+      className="continue-arrow"
+      onClick={handleJourneyClick}
+      aria-label="Enter Journey and view the profile section"
     >
-      <div className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center text-[#92cc41]  nes-pointer animate-bounce">
-        <h2 className="text-lg font-bold whitespace-nowrap">Enter Journey!</h2>
-        <Image width={48} src={arrowIcon} alt={""} />
-      </div>
-    </Link>
+      <span className="continue-arrow__label">Enter Journey</span>
+      <svg
+        className="continue-arrow__icon"
+        width="30"
+        height="21"
+        viewBox="0 0 10 7"
+        shapeRendering="crispEdges"
+        aria-hidden="true"
+      >
+        <path fill="var(--navy)" d="M0 0h10v3H8v2H6v2H4V5H2V3H0z" />
+        <path fill="var(--gold)" d="M1 1h8v1H7v2H6v1H4V4H3V2H1z" />
+      </svg>
+    </a>
   );
 }

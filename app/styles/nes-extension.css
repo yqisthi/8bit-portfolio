@@ -20,84 +20,55 @@
 }
 
 .nes-custom-badge {
-  width: 125px;
-  text-align: center;
-  padding: 0.5rem;
+  padding: 0.5rem 0.75rem;
   white-space: nowrap;
-  -webkit-user-select: none;
-  -moz-user-select: none;
-  -ms-user-select: none;
-  user-select: none;
-}
-
-.nes-custom-badge.golang-badge {
+  text-align: center;
   color: #fff;
-  background-color: #00add8;
+  background-color: var(--badge-color);
   box-shadow:
-    0 0.25em #00add8,
-    0 -0.25em #00add8,
-    0.25em 0 #00add8,
-    -0.25em 0 #00add8;
+    0 3px var(--badge-color),
+    0 -3px var(--badge-color),
+    3px 0 var(--badge-color),
+    -3px 0 var(--badge-color);
 }
 
-.nes-custom-badge.next-badge {
-  color: #fff;
-  background-color: #000;
-  box-shadow:
-    0 0.25em #000,
-    0 -0.25em #000,
-    0.25em 0 #000,
-    -0.25em 0 #000;
+.next-badge {
+  --badge-color: #202b4a;
 }
 
-.nes-custom-badge.python-badge {
-  color: #000;
-  background-color: #ffde57;
-  box-shadow:
-    0 0.25em #ffde57,
-    0 -0.25em #ffde57,
-    0.25em 0 #ffde57,
-    -0.25em 0 #ffde57;
+.golang-badge {
+  --badge-color: #007b96;
 }
 
-.nes-custom-badge.postgre-badge {
-  color: #fff;
-  background-color: #848484;
-  box-shadow:
-    0 0.25em #848484,
-    0 -0.25em #848484,
-    0.25em 0 #848484,
-    -0.25em 0 #848484;
+.react-badge {
+  --badge-color: #75dbf6;
+  color: #17233b;
 }
 
-.nes-custom-badge.tailwind-badge {
-  color: #fff;
-  background-color: #06b6d4;
-  box-shadow:
-    0 0.5em #06b6d4,
-    0 -0.5em #06b6d4,
-    0.5em 0 #06b6d4,
-    -0.5em 0 #06b6d4;
+.postgre-badge {
+  --badge-color: #336791;
 }
 
-.nes-custom-badge.odoo-badge {
-  color: #fff;
-  background-color: #714b67;
-  box-shadow:
-    0 0.25em #714b67,
-    0 -0.25em #714b67,
-    0.25em 0 #714b67,
-    -0.25em 0 #714b67;
+.python-badge {
+  --badge-color: #ffde57;
+  color: #17233b;
 }
 
-.nes-custom-badge.kotlin-badge {
-  color: #fff;
-  background-color: #7f52ff;
-  box-shadow:
-    0 0.25em #7f52ff,
-    0 -0.25em #7f52ff,
-    0.25em 0 #7f52ff,
-    -0.25em 0 #7f52ff;
+.odoo-badge {
+  --badge-color: #714b67;
+}
+
+.kotlin-badge {
+  --badge-color: #7043cf;
+}
+
+.docker-badge {
+  --badge-color: #0669c4;
+}
+
+.linux-badge {
+  --badge-color: #31343a;
+  color: #ffde57;
 }
 
 .nes-badge span.avatar-badge {
