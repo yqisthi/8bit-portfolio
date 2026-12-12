@@ -1,4 +1,4 @@
-import { QuestProps } from "./QuestCard";
+import type { QuestProps } from "./QuestCard";
 import QuestCard from "./QuestCard";
 import hausWebImage from "@/public/portfolio/haus-web.webp";
 import pharmaseaImage from "@/public/portfolio/pharmasea.webp";
@@ -46,14 +46,12 @@ const quests: QuestProps[] = [
 
 export default function Portfolio() {
   return (
-    <section className="w-full max-w-6xl mx-auto px-2 sm:px-4 py-4 sm:py-8 bg-slate-50 nes-container is-rounded">
-      <div className="text-xl sm:text-3xl title-green font-bold font-title text-center mb-8 mt-2 flex w-full justify-center items-center">
-        QUESTS COMPLETED
-      </div>
+    <section className="quest-board">
+      <h2 className="section-title title-green">Quests completed</h2>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        {quests.map((quest, index) => (
-          <QuestCard quest={quest} key={index} />
+      <div className="quest-grid">
+        {quests.map((quest) => (
+          <QuestCard quest={quest} key={quest.title} />
         ))}
       </div>
     </section>

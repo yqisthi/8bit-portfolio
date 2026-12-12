@@ -1,0 +1,9 @@
+node_modules
+.next
+.git
+coverage
+.storybook
+__tests__
+*.test.ts
+*.test.tsx
+*.spec.ts

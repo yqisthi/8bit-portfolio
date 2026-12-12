@@ -3,19 +3,16 @@ import Skills from "./Skills";
 
 export default function About() {
   return (
-    <div className="nes-container is-rounded bg-slate-50">
-      <div className="flex items-center w-full justify-center gap-2">
-        <div className="text-xl sm:text-3xl text-center font-title title-blue">
-          My Journey
-        </div>
-      </div>
+    <div className="section-card">
+      <h2 className="section-title title-blue">My journey</h2>
 
-      <p className="text-xl font-semibold mt-4">
-        I'm Yusuf, a full-stack developer who enjoys turning ideas into reliable
-        software. I mainly work with JavaScript and Golang, focusing on clean
-        architecture and long-term maintainability. I enjoy learning,
-        experimenting, and constantly improving.
+      <p className="about-copy__lead">
+        I&apos;m Yusuf, a full-stack developer who enjoys turning ideas into
+        reliable software. I mainly work with JavaScript and Golang, focusing on
+        clean architecture, thoughtful interfaces, and systems that stay useful
+        after launch.
       </p>
+
       <Skills />
       <Experience />
     </div>
