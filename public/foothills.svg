@@ -1,12 +1,25 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 28" shape-rendering="crispEdges">
+  <style>
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --leaves: #113653;
+        --branches: #1a526b;
+        --tips: #428895;
+        --bushes: #152a49;
+        --grass: #164058;
+        --field: #1d5260;
+        --glints: #3a8192;
+      }
+    }
+  </style>
   <defs>
     <g id="bush">
-      <path fill="#5a9e78" d="M0 12V6h2V4h4V2h2V0h7v2h3v3h4v2h2v5z"/>
-      <path fill="#80bc79" d="M0 10V6h2V4h4V2h2V0h7v2h3v3h-4V4h-3v3H6v3z"/>
-      <path fill="#a6d97e" d="M8 1h5v1H8zM3 5h3v1H3z"/>
+      <path fill="var(--leaves, #5a9e78)" d="M0 12V6h2V4h4V2h2V0h7v2h3v3h4v2h2v5z"/>
+      <path fill="var(--branches, #80bc79)" d="M0 10V6h2V4h4V2h2V0h7v2h3v3h-4V4h-3v3H6v3z"/>
+      <path fill="var(--tips, #a6d97e)" d="M8 1h5v1H8zM3 5h3v1H3z"/>
     </g>
   </defs>
-  <path fill="#78b78a" d="M0 11h10V8h13V6h11V4h20v2h11v2h8v3h14v2h23v-2h13V9h13V7h18v2h9v3h11v2h10v2h11v-3h14v-3h15V7h14V5h10V3h16v2h11v2h9v2h14v2h22v17H0z"/>
+  <path fill="var(--bushes, #78b78a)" d="M0 11h10V8h13V6h11V4h20v2h11v2h8v3h14v2h23v-2h13V9h13V7h18v2h9v3h11v2h10v2h11v-3h14v-3h15V7h14V5h10V3h16v2h11v2h9v2h14v2h22v17H0z"/>
   <use href="#bush" x="15" y="8"/>
   <use href="#bush" x="34" y="3"/>
   <use href="#bush" x="50" y="9"/>
@@ -15,7 +28,7 @@
   <use href="#bush" x="256" y="8"/>
   <use href="#bush" x="274" y="4"/>
   <use href="#bush" x="288" y="9"/>
-  <path fill="#97cb74" d="M0 17h15v-2h20v-2h17v2h20v2h14v2h21v2h32v-2h15v-2h26v2h19v2h16v-2h12v-2h21v-2h13v-2h26v2h15v2h18v11H0z"/>
-  <path fill="#bce18b" d="M0 22h23v-2h11v-2h14v-1h25v2h13v2h19v2h32v2h46v-2h14v-2h21v-2h16v-2h22v2h18v2h24v1h22v6H0z"/>
-  <path fill="#d0ed99" d="M2 24h14v1H2zM23 23h6v1h-6zM52 19h17v1H52zM219 22h14v1h-14zM235 21h5v1h-5zM285 24h16v1h-16z"/>
+  <path fill="var(--grass, #97cb74)" d="M0 17h15v-2h20v-2h17v2h20v2h14v2h21v2h32v-2h15v-2h26v2h19v2h16v-2h12v-2h21v-2h13v-2h26v2h15v2h18v11H0z"/>
+  <path fill="var(--field, #bce18b)" d="M0 22h23v-2h11v-2h14v-1h25v2h13v2h19v2h32v2h46v-2h14v-2h21v-2h16v-2h22v2h18v2h24v1h22v6H0z"/>
+  <path fill="var(--glints, #d0ed99)" d="M2 24h14v1H2zM23 23h6v1h-6zM52 19h17v1H52zM219 22h14v1h-14zM235 21h5v1h-5zM285 24h16v1h-16z"/>
 </svg>

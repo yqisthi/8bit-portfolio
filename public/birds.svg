@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 46 18" fill="#386a93" shape-rendering="crispEdges">
+  <path id="wing" d="M0 1h4v1h2v1h1V2h2V1h4v1h-3v1H8v2H5V3H3V2H0z"/>
+  <use href="#wing" transform="translate(18 10) scale(1.35)"/>
+  <use href="#wing" transform="translate(33 2) scale(.8)"/>
+</svg>

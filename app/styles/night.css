@@ -1,0 +1,171 @@
+.theme-toggle {
+  position: absolute;
+  z-index: 3;
+  top: max(clamp(1rem, 2.5vw, 2rem), env(safe-area-inset-top));
+  right: max(clamp(1rem, 2.5vw, 2rem), env(safe-area-inset-right));
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: none;
+  background: #344b84;
+  --rim: #152447;
+  box-shadow:
+    -3px 0 var(--rim), 3px 0 var(--rim),
+    0 -3px var(--rim), 0 3px var(--rim), 0 6px #0c173947,
+    inset 3px 3px #ffffff47, inset -3px -3px #0b1a477a;
+}
+
+.theme-toggle::before,
+.theme-toggle::after {
+  position: absolute;
+  inset: 8px;
+  content: "";
+  background: url("/icon-night.svg") center / contain no-repeat;
+  transition: translate 400ms steps(5), opacity 300ms;
+}
+
+.theme-toggle::after {
+  background-image: url("/icon-day.svg");
+  translate: 0 20%;
+  opacity: 0;
+}
+
+.theme-toggle:hover {
+  filter: brightness(1.12);
+}
+
+.theme-toggle:active {
+  transform: translateY(2px);
+}
+
+.theme-toggle:focus-visible {
+  outline: 3px solid var(--heading);
+  outline-offset: 7px;
+}
+
+[data-theme="night"] .theme-toggle {
+  background: #3275be;
+  --rim: #a5caff;
+}
+
+[data-theme="night"] .theme-toggle::before {
+  translate: 0 -20%;
+  opacity: 0;
+}
+
+[data-theme="night"] .theme-toggle::after {
+  translate: 0;
+  opacity: 1;
+}
+
+@media (max-width: 640px), (max-height: 500px) {
+  .theme-toggle {
+    width: 44px;
+    height: 44px;
+  }
+
+  .theme-toggle::before,
+  .theme-toggle::after {
+    inset: 6px;
+  }
+}
+
+:root[data-theme="night"] {
+  color-scheme: dark;
+  --sky: #0c153d;
+  --ink: #f3f5ff;
+  --ink-soft: #c2d2f3;
+  --heading: #fff4cf;
+  --line: #849fd4;
+  --field: linear-gradient(#1d5260, #133848 28%, #143e50 62%, #214959);
+  --panel: linear-gradient(#202e54, #172344);
+  --panel-shadow: #070e28a6;
+}
+
+[data-theme="night"] .pixel-game-title span {
+  --outline: #0c1432;
+}
+
+[data-theme="night"] .section-title {
+  --title-edge: #090f29;
+}
+
+[data-theme="night"] .experience-section {
+  border-color: #485883;
+}
+
+[data-theme="night"] .experience-item__icon {
+  box-shadow: 0 3px #10152b;
+}
+
+[data-theme="night"] .experience-item__chevron {
+  filter: invert(1);
+}
+
+[data-theme="night"] .experience-item__line {
+  background: repeating-linear-gradient(#75b7b6 0 6px, transparent 6px 10px);
+}
+
+[data-theme="night"] .nes-custom-badge {
+  filter: drop-shadow(0 3px #10152b);
+}
+
+[data-theme="night"] .next-badge {
+  --badge-color: #4a5b89;
+}
+
+[data-theme="night"] .linux-badge {
+  --badge-color: #41465c;
+}
+
+[data-theme="night"] .quest-card {
+  background: #24355b;
+  --edge: #566e9f;
+}
+
+[data-theme="night"] .quest-card__visual {
+  background: #cbd4ee;
+  border-color: var(--edge);
+}
+
+[data-theme="night"] .quest-card__image {
+  filter: brightness(0.88);
+}
+
+[data-theme="night"] .quest-card__tech span {
+  color: #b6f9e7;
+  background: #164856;
+  box-shadow: 2px 0 #164856, -2px 0 #164856, inset 0 -2px #0f283b;
+}
+
+[data-theme="night"] .contact-form :is(input, textarea) {
+  --frame: #748bb6;
+  color: var(--ink);
+  border-image-source: none;
+  border-color: transparent;
+  background: #0f1935;
+  box-shadow:
+    3px 0 var(--frame), -3px 0 var(--frame),
+    0 3px var(--frame), 0 -3px var(--frame);
+}
+
+[data-theme="night"] .contact-form .is-error {
+  --frame: #ff9a96;
+}
+
+[data-theme="night"] .contact-form :is(input, textarea):focus-visible {
+  outline-color: #ffdd71;
+}
+
+[data-theme="night"] .form-field__error,
+[data-theme="night"] .form-feedback--error {
+  color: #ffaba6;
+}
+
+[data-theme="night"] .form-feedback--success {
+  color: #b6f79a;
+}
+
+[data-theme="night"] .form-feedback a {
+  color: #8edfff;
+}

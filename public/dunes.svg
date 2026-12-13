@@ -1,11 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 24" shape-rendering="crispEdges">
+  <style>
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --edge: #143645;
+        --verge: #0b2439;
+      }
+    }
+  </style>
   <defs>
     <path id="edge" d="M0 9h12V7h7V5h15v2h5v2h8v1h5v3h7v2h18v-2h7v-2h5V9h11V6h8V4h11v1h4v2h13v3h9v2h6v2h10v3h15v-2h7v-2h5v-1h8v-2h5V7h12V6h6v2h8v1h13v15H0z"/>
   </defs>
-  <use href="#edge" fill="#a8ce71" y="-3"/>
-  <use href="#edge" fill="#8dbc67" y="-1"/>
+  <use href="#edge" fill="var(--edge, #a8ce71)" y="-3"/>
+  <use href="#edge" fill="var(--verge, #8dbc67)" y="-1"/>
   <use href="#edge" fill="#e2c279" y="1"/>
   <use href="#edge" fill="#ffe5a6" y="3"/>
-  <path fill="#8dbc67" d="M3 14h3v1H3zM42 14h4v1h-4zM98 11h4v1h-4zM127 11h3v1h-3zM212 11h3v1h-3z"/>
+  <path fill="var(--verge, #8dbc67)" d="M3 14h3v1H3zM42 14h4v1h-4zM98 11h4v1h-4zM127 11h3v1h-3zM212 11h3v1h-3z"/>
   <path fill="#e2c279" d="M14 14h6v1h-6zM38 17h2v1h-2zM80 20h4v1h-4zM109 10h2v1h-2zM137 18h5v1h-5zM182 21h5v1h-5zM226 15h4v1h-4z"/>
 </svg>
