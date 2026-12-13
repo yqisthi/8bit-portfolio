@@ -1,32 +1,87 @@
-.cloud {
+/* Let the small clouds travel across the sky. Keep the large banks at the edges. */
+.sky {
   position: absolute;
-  left: 0;
-  will-change: transform;
+  inset: 0;
+  z-index: -2;
+  overflow: hidden;
+  pointer-events: none;
+  --sun-size: clamp(6rem, min(17vw, 27svh), 15rem);
+  background:
+    url("/sun.svg") 90% 5% / var(--sun-size) auto no-repeat,
+    url("/birds.svg") 13% 13% / clamp(5rem, 10vw, 10rem) auto no-repeat,
+    linear-gradient(#64b9ec, #a3e2f8 53%, #fff6cc 92%);
 }
 
-@media (max-width: 767px) {
-  .cloud {
-    width: 120px;
-  }
+.sky__wisp {
+  position: absolute;
+  width: clamp(5rem, 13vw, 14rem);
+  aspect-ratio: 72 / 20;
+  background: url("/cloud-wisp.svg") center / contain no-repeat;
+  opacity: 0.62;
+  animation: drift 145s linear infinite;
 }
 
-.cloud--slow {
-  animation: cloud-move 120s linear infinite;
+.sky__banks::before,
+.sky__banks::after {
+  position: absolute;
+  width: clamp(10rem, 29vw, 36rem);
+  aspect-ratio: 112 / 32;
+  background: url("/cloud-bank.svg") center / contain no-repeat;
+  content: "";
+  animation: billow 20s ease-in-out infinite alternate;
 }
 
-.cloud--medium {
-  animation: cloud-move 80s linear infinite;
+.sky__banks::before {
+  left: max(-6rem, -10vw);
+  top: 22%;
 }
 
-.cloud--fast {
-  animation: cloud-move 45s linear infinite;
+.sky__banks::after {
+  right: max(-7rem, -16vw);
+  top: 30%;
+  scale: -1 1;
+  animation-delay: -13s;
 }
 
-@keyframes cloud-move {
-  from {
-    transform: translateX(120vw);
-  }
-  to {
-    transform: translateX(-40vw);
+.sky__banks--low::before,
+.sky__banks--low::after {
+  top: auto;
+  width: clamp(13rem, 37vw, 42rem);
+  opacity: 0.85;
+  animation-duration: 30s;
+}
+
+.sky__banks--low::before {
+  left: max(-7rem, -23vw);
+  bottom: 29%;
+  animation-delay: -25s;
+}
+
+.sky__banks--low::after {
+  right: max(-10rem, -28vw);
+  bottom: 25%;
+}
+
+@keyframes drift {
+  from { translate: 100vw 0; }
+  to { translate: -100% 0; }
+}
+
+@keyframes billow {
+  from { translate: -6% 0; }
+  to { translate: 6% 0; }
+}
+
+@media (max-width: 640px) {
+  .sky__banks::before { left: -6rem; }
+  .sky__banks::after { right: -7rem; }
+  .sky__banks--low::before { left: -7rem; }
+  .sky__banks--low::after { right: -8rem; }
+}
+
+@media (max-height: 660px) and (max-width: 479px) {
+  .sky {
+    --sun-size: 4.5rem;
+    background-position: 90% 1%, 12% 6%, center;
   }
 }
