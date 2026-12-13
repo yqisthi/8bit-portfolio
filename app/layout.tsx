@@ -7,6 +7,7 @@ import "@/app/styles/nes-extension.css";
 import "@/app/styles/cloud.css";
 import "@/app/styles/font.css";
 import "@/app/styles/theme.css";
+import "@/app/styles/night.css";
 
 const pressStart2P = Press_Start_2P({
   weight: "400",
@@ -31,7 +32,19 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        {/* Apply the saved palette before the first paint, even on a slow connection. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try {
+              if (localStorage.getItem("portfolio-theme") === "night") {
+                document.documentElement.dataset.theme = "night";
+              }
+            } catch {}`,
+          }}
+        />
+      </head>
       <body className={`${pressStart2P.variable} ${inter.variable}`}>
         {children}
       </body>

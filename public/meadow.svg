@@ -1,11 +1,24 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 168 124" shape-rendering="crispEdges">
+  <style>
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --tufts: #0b243a;
+        --highlights: #41888d;
+        --stems: #337a79;
+        --grass: #0c3046;
+        --white: #bce0ff;
+        --yellow: #ffda74;
+        --pink: #b6a1fb;
+      }
+    }
+  </style>
   <defs>
     <g id="grass">
-      <path fill="#72ae61" d="M0 1h1v1h1v2H1V3H0zM3 0h1v4H3zM6 1h1v2H6v1H5V2h1z"/>
-      <path fill="#ecf7a0" d="M2 4h4v1H2z"/>
+      <path fill="var(--tufts, #72ae61)" d="M0 1h1v1h1v2H1V3H0zM3 0h1v4H3zM6 1h1v2H6v1H5V2h1z"/>
+      <path fill="var(--highlights, #ecf7a0)" d="M2 4h4v1H2z"/>
     </g>
     <g id="flower">
-      <path fill="#63a65e" d="M2 4h1v3h1V6h2v1H5v1H1V7H0V6h2z"/>
+      <path fill="var(--stems, #63a65e)" d="M2 4h1v3h1V6h2v1H5v1H1V7H0V6h2z"/>
       <path fill="currentColor" d="M1 0h3v1h1v3H4v1H1V4H0V1h1z"/>
       <path fill="#ecaf41" d="M2 1h1v1h1v1H2z"/>
     </g>
@@ -22,13 +35,13 @@
     <use href="#grass" x="3" y="77"/>
     <use href="#grass" x="29" y="110"/>
     <use href="#grass" x="89" y="114"/>
-    <path fill="#8bc56c" d="M5 9h5v1H5zM19 29h10v1H19zM32 28h3v1h-3zM106 14h3v1h-3zM131 33h6v1h-6zM62 61h11v1H62zM76 60h3v1h-3zM28 71h4v1h-4zM145 78h9v1h-9zM14 105h6v1h-6zM44 93h2v1h-2zM116 98h8v1h-8zM53 119h6v1h-6z"/>
-    <path fill="#ecf7a0" d="M16 53h3v2h-3zM20 54h6v1h-6zM52 29h4v1h-4zM71 16h7v1h-7zM88 57h2v1h-2zM146 39h10v1h-10zM158 38h3v1h-3zM130 114h8v1h-8zM92 86h7v1h-7zM6 98h7v1H6zM52 85h5v1h-5z"/>
+    <path fill="var(--grass, #8bc56c)" d="M5 9h5v1H5zM19 29h10v1H19zM32 28h3v1h-3zM106 14h3v1h-3zM131 33h6v1h-6zM62 61h11v1H62zM76 60h3v1h-3zM28 71h4v1h-4zM145 78h9v1h-9zM14 105h6v1h-6zM44 93h2v1h-2zM116 98h8v1h-8zM53 119h6v1h-6z"/>
+    <path fill="var(--highlights, #ecf7a0)" d="M16 53h3v2h-3zM20 54h6v1h-6zM52 29h4v1h-4zM71 16h7v1h-7zM88 57h2v1h-2zM146 39h10v1h-10zM158 38h3v1h-3zM130 114h8v1h-8zM92 86h7v1h-7zM6 98h7v1H6zM52 85h5v1h-5z"/>
   </g>
-  <use href="#flower" x="90" y="12" color="#fffceb"/>
-  <use href="#flower" x="98" y="9" color="#ffdf65"/>
-  <use href="#flower" x="152" y="53" color="#fffceb"/>
-  <use href="#flower" x="36" y="82" color="#ffaba0"/>
-  <use href="#flower" x="45" y="78" color="#fffceb"/>
-  <use href="#flower" x="116" y="109" color="#ffdf65"/>
+  <use href="#flower" x="90" y="12" color="var(--white, #fffceb)"/>
+  <use href="#flower" x="98" y="9" color="var(--yellow, #ffdf65)"/>
+  <use href="#flower" x="152" y="53" color="var(--white, #fffceb)"/>
+  <use href="#flower" x="36" y="82" color="var(--pink, #ffaba0)"/>
+  <use href="#flower" x="45" y="78" color="var(--white, #fffceb)"/>
+  <use href="#flower" x="116" y="109" color="var(--yellow, #ffdf65)"/>
 </svg>

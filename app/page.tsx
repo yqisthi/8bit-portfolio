@@ -5,6 +5,7 @@ import Footer from "./components/Footer";
 import MainMenu from "./components/MainMenu";
 import Portfolio from "./components/portfolio/Portfolio";
 import Sky from "./components/Sky";
+import ThemeToggle from "./components/ThemeToggle";
 
 export default function Home() {
   return (
@@ -15,6 +16,7 @@ export default function Home() {
           className="hero-shell relative w-full flex-col items-center font-title"
         >
           <Sky />
+          <ThemeToggle />
           <MainMenu />
           <ContinueArrow />
         </section>

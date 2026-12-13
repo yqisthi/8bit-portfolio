@@ -8,6 +8,8 @@ const wisps = [
 export default function Sky() {
   return (
     <div className="sky" aria-hidden="true">
+      <div className="sky__day" />
+      <div className="sky__night" />
       {wisps.map(({ top, delay, scale }) => (
         <div
           key={top}
