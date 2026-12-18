@@ -5,6 +5,7 @@ import chevronIcon from "@/public/chevron.png";
 export interface ExperienceItemProps {
   icon: StaticImageData;
   title: string;
+  role: string;
   date: string;
   description: string;
   isLast?: boolean;
@@ -21,7 +22,10 @@ export default function ExperienceItem(props: ExperienceItemProps) {
       />
       <span className="experience-item__title">
         {props.title}
-        <span className="experience-item__date">{props.date}</span>
+        <span className="experience-item__meta">
+          <span>{props.role}</span>
+          <span className="experience-item__date">{props.date}</span>
+        </span>
       </span>
     </>
   );

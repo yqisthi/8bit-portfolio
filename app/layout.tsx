@@ -21,9 +21,9 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "The Yusuf Adventures | Full-stack developer",
+  title: "The Yusuf Adventures | Software Engineer",
   description:
-    "The portfolio and quest log of Yusuf Qisthi, a full-stack developer from Indonesia.",
+    "Explore Yusuf Qisthi’s portfolio and quest log. Yusuf is a software engineer based in Indonesia with experience in banking software, observability, and IT service management.",
 };
 
 export default function RootLayout({

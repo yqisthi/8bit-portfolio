@@ -7,10 +7,9 @@ export default function About() {
       <h2 className="section-title title-blue">My journey</h2>
 
       <p className="about-copy__lead">
-        I&apos;m Yusuf, a full-stack developer who enjoys turning ideas into
-        reliable software. I mainly work with JavaScript and Golang, focusing on
-        clean architecture, thoughtful interfaces, and systems that stay useful
-        after launch.
+        I&apos;m Yusuf, a software engineer based in Indonesia. My journey so far
+        has taken me from building banking apps with Go and Next.js to helping
+        Cloudwise clients monitor their systems.
       </p>
 
       <Skills />
