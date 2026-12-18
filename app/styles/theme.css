@@ -402,6 +402,8 @@ a {
 }
 
 .experience-item__icon {
+  align-self: flex-start;
+  flex-shrink: 0;
   width: 3rem;
   height: 3rem;
   padding: 0.2rem;
@@ -422,11 +424,21 @@ a {
   line-height: 1.5;
 }
 
-.experience-item__date {
+.experience-item__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.125rem 1rem;
   color: var(--ink-soft);
   font-family: var(--font-inter), sans-serif;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.experience-item__date {
+  margin-left: auto;
   font-size: 0.78rem;
-  font-weight: 800;
+  font-weight: 700;
 }
 
 .experience-item__chevron {
@@ -837,6 +849,31 @@ a {
   .quest-grid {
     grid-template-columns: minmax(0, 1fr);
   }
+
+  .quest-card__body {
+    gap: 1rem;
+    padding: 1rem clamp(0.75rem, 4vw, 1.25rem);
+  }
+
+  .quest-card__title {
+    font-size: clamp(1rem, 4.4vw, 1.125rem);
+    line-height: 1.45;
+  }
+
+  .quest-card__description {
+    font-family: var(--font-inter), sans-serif;
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    text-wrap: pretty;
+  }
+
+  .quest-card__tech {
+    gap: 0.5rem;
+  }
+
+  .quest-card__tech span {
+    padding-inline: 0.25rem;
+  }
 }
 
 @media (min-width: 480px) and (max-width: 640px) {
@@ -898,6 +935,12 @@ a {
     text-wrap: balance;
   }
 
+  .quest-board .section-title {
+    margin-bottom: 1.25rem;
+    font-size: clamp(1.5rem, 6.5vw, 1.75rem);
+    line-height: 1.35;
+  }
+
   .contact-panel {
     padding: 1.5rem 1.25rem;
   }
@@ -928,12 +971,17 @@ a {
     font-size: 0.7rem;
   }
 
-  .experience-item__description {
-    margin-left: 3.5rem;
+  .experience-item__meta {
+    flex-direction: column;
+    align-items: flex-start;
   }
 
-  .quest-card__body {
-    padding: 0.75rem;
+  .experience-item__date {
+    margin-left: 0;
+  }
+
+  .experience-item__description {
+    margin-left: 3.5rem;
   }
 }
 
